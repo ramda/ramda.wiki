@@ -3,6 +3,8 @@
 # Functions That Return Functions
 ## compose
 ### Signature
+`compose(f1[, f2[, f3[, ...]]])`
+
 `compose :: (a_n-1 -> a_n) -> (a_n-2 -> a_n-1) -> .... -> (a_0 -> a_1) -> (a_0 -> a_n)` 
 ### Description
 `compose` takes any number of functions and returns the composite function roughly calculated as: <br>
