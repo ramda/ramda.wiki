@@ -26,7 +26,11 @@ var s = "composing will not save you coding";
 just use `ramda.compose` as
 ```
 var upperCaseSplit = ramda.compose (splitBySpaces, toUpperCase),
-    result = upperCaseSplit (s); //[ 'COMPOSING', 'WILL', 'NOT', 'SAVE', 'YOU', 'CODING' ]
+    result = upperCaseSplit (s);
+```
+to get
+```
+result == [ 'COMPOSING', 'WILL', 'NOT', 'SAVE', 'YOU', 'CODING' ]
 ```
 Now, the message given by the result is wrong and we wish to correct it. Using this new function
 ```
@@ -39,9 +43,11 @@ function removeNOT (sList) {
 we just have to compose with the previous function and thats it!
 ```
 var upperCaseSplitRemoveNot = compose (removeNOT, upperCaseSplit),
-    newResult = upperCaseSplitRemoveNot (s); //[ 'COMPOSING', 'WILL', 'SAVE', 'YOU', 'CODING' ]
+    newResult = upperCaseSplitRemoveNot (s);
+
+newResult == [ 'COMPOSING', 'WILL', 'SAVE', 'YOU', 'CODING' ]
 ```
-Since composition is **associative**, we could've also defined the function as
+Since composition is **associative**, we could've also defined `upperCaseSplitRemoveNot ` as
 ```
 var upperCaseSplitRemoveNot = compose (removeNOT, splitBySpaces, toUpperCase);
 ```
