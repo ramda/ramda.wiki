@@ -28,7 +28,7 @@ just use `ramda.compose` as
 var upperCaseSplit = ramda.compose (splitBySpaces, toUpperCase),
     result = upperCaseSplit (s); //[ 'COMPOSING', 'WILL', 'NOT', 'SAVE', 'YOU', 'CODING' ]
 ```
-Now, the result is wrong and we wish to correct it. Using this new function
+Now, the message given by the result is wrong and we wish to correct it. Using this new function
 ```
 function removeNOT (sList) {
     return sList.filter ( function (s) {
