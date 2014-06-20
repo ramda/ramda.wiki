@@ -21,4 +21,4 @@ Documentation
 
 The initial documentation in the wiki is great, but it would be nice to be able to generate various output formats from a common input.  If we do modularize into, say, `core/compose.js`, perhaps the compose documentation could be stored in `core/compose.md` and we can then create an overall documentation from there.  (We could even then build documentation for the separate default builds if desired.)
 
-Functions must be documented with their signatures, (e.g `prop :: String -> Obj -> String`) as that is the most pertinent info when composing them.
+Functions must be documented with their signatures, (e.g `prop :: String -> Obj -> &alpha;`) as that is the most pertinent info when composing them.
