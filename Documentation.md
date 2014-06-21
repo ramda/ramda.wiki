@@ -8,7 +8,7 @@
 `compose :: (a_n-1 -> a_n) -> (a_n-2 -> a_n-1) -> .... -> (a_0 -> a_1) -> (a_0 -> a_n)` 
 ### Description
 `compose` takes any number of functions and returns the composite function roughly calculated as: <br>
-`fc = compose (f1,f2,...,fn)(x) = f1 (f2(...fn-1 (fn (x))...))`
+`fc(x) = compose (f1,f2,...,fn)(x) = f1 (f2(...fn-1 (fn (x))...))`
 ### Examples
 Suppose that you need to upper case some string in some parts of your code, and separate it by spaces in others, so you write these functions:
 
