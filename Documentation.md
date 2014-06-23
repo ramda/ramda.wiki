@@ -1,6 +1,6 @@
 # Table
 
-# Functions That Return Functions
+# Higher Order Functions
 ## compose
 ### Signature
 `compose(f1[, f2[, f3[, ...]]])`
