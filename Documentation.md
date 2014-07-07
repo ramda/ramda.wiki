@@ -9,6 +9,9 @@
 ### Description
 `compose` takes any number of functions and returns the composite function roughly calculated as: <br>
 `fc(x) = compose (f1,f2,...,fn)(x) = f1 (f2(...fn-1 (fn (x))...))`
+
+Since `compose` is a [variadic function](http://en.wikipedia.org/wiki/Variadic_function) it is only _curried _ with respect to its first parameter.
+
 ### Examples
 Suppose that you need to upper case some string in some parts of your code, and separate it by spaces in others, so you write these functions:
 
