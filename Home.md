@@ -1,3 +1,5 @@
+## Articles
+
 * [Introducing Ramda](http://buzzdecafe.github.io/code/2014/05/16/introducing-ramda)
 * [Why Ramda?](http://fr.umio.us/why-ramda/)
 * [Ramda wants to put the function in functional JavaScript](http://www.infoworld.com/t/javascript/ramda-wants-put-the-function-in-functional-javascript-243417)
