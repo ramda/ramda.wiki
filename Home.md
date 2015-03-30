@@ -1,4 +1,4 @@
-## Articles
+### Articles
 
 * [Introducing Ramda](http://buzzdecafe.github.io/code/2014/05/16/introducing-ramda)
 * [Why Ramda?](http://fr.umio.us/why-ramda/)
@@ -8,3 +8,5 @@
 * [Constraint notation in Javascript](http://buzzdecafe.github.io/code/2014/02/14/constraint-notation/)
 * [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited/)
 * [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
+
+### Other
