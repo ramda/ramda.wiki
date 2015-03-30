@@ -10,3 +10,5 @@
 * [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
 
 ### Other
+
+* [Projects using Ramda](https://www.npmjs.com/browse/depended/ramda)
