@@ -5,3 +5,4 @@
 * [Favoring Curry](http://fr.umio.us/favoring-curry/#header)
 * [Constraint notation in Javascript](http://buzzdecafe.github.io/code/2014/02/14/constraint-notation/)
 * [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited/)
+* [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
