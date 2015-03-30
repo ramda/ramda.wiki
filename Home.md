@@ -9,6 +9,10 @@
 * [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited/)
 * [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
 
+### Related projects
+
+* [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
+
 ### Other
 
 * [Projects using Ramda](https://www.npmjs.com/browse/depended/ramda)
