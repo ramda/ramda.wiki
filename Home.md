@@ -13,6 +13,7 @@
 ### Related projects
 
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
+* [typescript-ramda](https://github.com/donnut/typescript-ramda) - Type definitions for Ramda
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
