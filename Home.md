@@ -16,7 +16,6 @@
 * [typescript-ramda](https://github.com/donnut/typescript-ramda) - Type definitions for Ramda
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Ramda for Alfred 2
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
-* [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Ramda documentation for Alfred 2
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda.
 
 ### Other
