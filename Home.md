@@ -17,6 +17,7 @@
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Ramda for Alfred 2
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda.
+* [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with Ramda
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
