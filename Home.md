@@ -19,6 +19,10 @@
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda.
 * [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with Ramda
 
+### Tools
+
+* [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - A simple gist demonstrating how to browse Ramda's documentation from the command line
+
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
 * [Projects using Ramda](https://www.npmjs.com/browse/depended/ramda)
