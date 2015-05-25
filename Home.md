@@ -17,6 +17,7 @@
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda.
 * [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with Ramda
+* [Sanctuary](https://github.com/plaid/sanctuary) - :see_no_evil: Refuge from unsafe JavaScript
 
 ### Tools
 
