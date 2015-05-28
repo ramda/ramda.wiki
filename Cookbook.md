@@ -3,6 +3,7 @@ Feel free to contribute to Ramda Cookbook by adding a snippet you've found usefu
 #### Pick values a from list by indexes
 
 ```js
+// :: [i] → [a] → [a]
 var pickIndexes = R.compose(R.values, R.pickAll);
 pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 ```
