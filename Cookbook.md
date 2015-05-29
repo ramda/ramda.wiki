@@ -1,6 +1,7 @@
 Feel free to contribute to Ramda Cookbook by adding a snippet you've found useful.
 
 #### Pick values a from list by indexes
+
 ```js
 // :: [i] → [a] → [a]
 var pickIndexes = R.compose(R.values, R.pickAll);
