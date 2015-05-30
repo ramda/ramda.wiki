@@ -17,6 +17,27 @@ var list = R.unapply(R.identity);
 list(1, 2, 3); // => [1, 2, 3]
 ```
 
+### indexBy
+Given a property name to index-by and a list of objects, each guaranteed to have the indexing property set, returns an object indexing the objects by their keys.
+
+Notes: 
+ * If multiple objects have the same value for the indexing property, the behavior is unreliable: only one object is collected, and there's no guarantee as to which one would it be.
+ * If one or more objects don't have the indexing property, the indexing value is "undefined".
+ * The indexing property values are coerced to strings.
+
+```js
+var indexBy = R.curry(
+  function(prop, list)
+  {
+    return R.mapObj(R.head, R.groupBy(R.prop(prop), list));
+  });
+
+var list = [
+  { id: "xyz", title: "A" },
+  { id: "abc", title: "B" }
+];
+indexBy("id", list); // => {"abc": {"id": "abc", "title": "B"}, "xyz": {"id": "xyz", "title": "A"}}
+```
 #### Mess with the DOM
 
 ```js
