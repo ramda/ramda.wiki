@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Recipes
+
+  - [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
+  - [Create a [`list`](https://clojuredocs.org/clojure.core/list) function](#create-a-listhttpsclojuredocsorgclojurecorelist-function)
+- [indexBy](#indexby)
+  - [Mess with the DOM](#mess-with-the-dom)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Feel free to contribute to Ramda Cookbook by adding a snippet you've found useful.
 
 #### Pick values a from list by indexes
