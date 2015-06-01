@@ -15,15 +15,15 @@
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
 * [typescript-ramda](https://github.com/donnut/typescript-ramda) - Type definitions for Ramda
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
-* [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda.
+* [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda
 * [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with Ramda
 * [Sanctuary](https://github.com/plaid/sanctuary) - :see_no_evil: Refuge from unsafe JavaScript
 
 ### Tools
 
-* [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - A simple gist demonstrating how to browse Ramda's documentation from the command line
+* [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - Gist: Browse docs from the command-line
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Browse Ramda functions with Alfred 2
-* [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Userscript: Live-filter docs by signature, function name, or type.
+* [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Userscript: Live-filter docs by signature, function name, or type
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
