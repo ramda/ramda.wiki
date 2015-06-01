@@ -23,7 +23,7 @@
 
 * [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - A simple gist demonstrating how to browse Ramda's documentation from the command line
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Browse Ramda functions with Alfred 2
-* [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Live-filter docs by signature, function name, or type.
+* [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Userscript: Live-filter docs by signature, function name, or type.
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
