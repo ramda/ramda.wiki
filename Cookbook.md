@@ -54,6 +54,7 @@ var list = [
 ];
 indexBy("id", list); // => {"abc": {"id": "abc", "title": "B"}, "xyz": {"id": "xyz", "title": "A"}}
 ```
+
 #### Mess with the DOM
 
 ```js
@@ -76,4 +77,12 @@ R.pipe(
     cssQuery('a, p'),
     R.map(setStyle('color', 'red'))
 )(document)
+```
+
+#### Apply a list of functions in a specific order into a list of values
+
+```js
+const {red, green, blue} = require('chalk');
+const disco = R.pipe(R.zipWith(R.call, [ red, green, blue ]), R.join(' '));
+console.log(disco([ 'foo', 'bar', 'xyz' ]));
 ```
