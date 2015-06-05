@@ -6,6 +6,7 @@
 - [Create a [`list`](https://clojuredocs.org/clojure.core/list) function](#create-a-listhttpsclojuredocsorgclojurecorelist-function)
 - [indexBy](#indexby)
 - [Mess with the DOM](#mess-with-the-dom)
+- [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
