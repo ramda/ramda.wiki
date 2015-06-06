@@ -7,6 +7,7 @@
 - [indexBy](#indexby)
 - [Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
+- [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -86,4 +87,18 @@ R.pipe(
 const {red, green, blue} = require('chalk');
 const disco = R.pipe(R.zipWith(R.call, [ red, green, blue ]), R.join(' '));
 console.log(disco([ 'foo', 'bar', 'xyz' ]));
+```
+
+#### Derivative of `R.props` for deep fields
+
+```js
+var dotPath = R.useWith(R.path, R.split('.'));
+var propsDotPath = R.useWith(R.ap, R.map(dotPath), R.of);
+var obj = {
+  a: { b: { c: 1 } },
+  x: 2
+};
+
+propsDotPath(['a.b.c', 'x'], obj);
+// => [ 1, 2 ]
 ```
