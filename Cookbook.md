@@ -3,7 +3,7 @@
 ## Recipes
 
 - [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
-- [Create a [`list`](https://clojuredocs.org/clojure.core/list) function](#create-a-listhttpsclojuredocsorgclojurecorelist-function)
+- [Create a `list` function](#create-a-list-function)
 - [indexBy](#indexby)
 - [Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
@@ -23,7 +23,9 @@ pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 
 [Source](https://github.com/ramda/ramda/issues/1123#issuecomment-106272868)
 
-#### Create a [`list`](https://clojuredocs.org/clojure.core/list) function
+#### Create a `list` function
+
+https://clojuredocs.org/clojure.core/list
 
 ```js
 var list = R.unapply(R.identity);
