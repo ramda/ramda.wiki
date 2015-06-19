@@ -156,6 +156,11 @@ var fetchNewItems = fetchItems.map(R.filter(R.prop('new')));
 var getNewTitles = fetchNewItems.map(R.map('title'));
 
 //Finally do something
-getNewTitles('/products.json').fork(console.log, console.log);
+getNewTitles('/products.json').fork(console.error, console.log);
 //Now the AJAX req is sent and will log success or failure to console.
+
+// Bonus: Make one ajax request dependent on another
+fetchDependent = fetchJSON.map(R.prop('url')).chain(fetch);
+
+fetchDependent('urls.json').fork(console.error, console.log);
 ```
