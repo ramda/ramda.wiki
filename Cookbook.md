@@ -149,7 +149,7 @@ var fetchItems = fetchJSON.map(R.prop('items'));
 // Filter the response?
 // Have to map first to get at the contents of the future then filter
 //:: Future [Object] -> Future [Object]
-var fetchNewItems = fetchItems.map(R.filter(R.prop('new')))
+var fetchNewItems = fetchItems.map(R.filter(R.prop('new')));
 
 // Just get the titles of the items
 //:: Future [Object] -> Future [String]
