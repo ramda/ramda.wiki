@@ -8,7 +8,7 @@
 - [Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
 - [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
-- [Use [ramda-fantasy](https://github.com/ramda/ramda-fantasy) Future to wrap AJAX](#use-ramda-fantasyhttpsgithubcomramdaramda-fantasy-future-to-wrap-ajax)
+- [Use ramda-fantasy Future to wrap AJAX](#use-ramda-fantasy-future-to-wrap-ajax)
 - [Get n function calls as a list](#get-n-function-calls-as-a-list)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
