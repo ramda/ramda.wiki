@@ -107,7 +107,7 @@ propsDotPath(['a.b.c', 'x'], obj);
 // => [ 1, 2 ]
 ```
 
-#### Use [ramda-fantasy](https://github.com/ramda/ramda-fantasy) Future to wrap AJAX
+#### Use ramda-fantasy Future to wrap AJAX
 
 ```js
 var Future = require('ramda-fantasy').Future;
