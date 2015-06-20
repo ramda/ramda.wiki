@@ -136,7 +136,7 @@ var parseJSON = function(str){
     });
 };
 
-//We have
+// We have
 // String -> Future String
 // And
 // String -> Future Object
@@ -147,7 +147,7 @@ var fetchJSON = fetch.chain(parseJSON);
 //:: Future Object -> Future []
 var fetchItems = fetchJSON.map(R.prop('items'));
 
-//BTW at this point in the code the request still hasn't been sent
+// BTW at this point in the code the request still hasn't been sent
 
 // Filter the response?
 // Have to map first to get at the contents of the future then filter
@@ -158,9 +158,9 @@ var fetchNewItems = fetchItems.map(R.filter(R.prop('new')));
 //:: Future [Object] -> Future [String]
 var getNewTitles = fetchNewItems.map(R.map('title'));
 
-//Finally do something
+// Finally do something
 getNewTitles('/products.json').fork(console.error, console.log);
-//Now the AJAX req is sent and will log success or failure to console.
+// Now the AJAX req is sent and will log success or failure to console.
 
 // Bonus: Make one ajax request dependent on another
 fetchDependent = fetchJSON.map(R.prop('url')).chain(fetch);
