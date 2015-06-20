@@ -106,6 +106,7 @@ propsDotPath(['a.b.c', 'x'], obj);
 ```
 
 #### Use [ramda-fantasy](https://github.com/ramda/ramda-fantasy) Future to wrap AJAX
+
 ```js
 var Future = require('ramda-fantasy').Future;
 // Wrap ajax in a future
@@ -163,4 +164,10 @@ getNewTitles('/products.json').fork(console.error, console.log);
 fetchDependent = fetchJSON.map(R.prop('url')).chain(fetch);
 
 fetchDependent('urls.json').fork(console.error, console.log);
+```
+
+#### Get n function calls as a list
+
+```js
+R.map(R.call, R.repeat(Math.random, 5));
 ```
