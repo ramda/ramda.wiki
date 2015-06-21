@@ -173,3 +173,16 @@ fetchDependent('urls.json').fork(console.error, console.log);
 ```js
 R.map(R.call, R.repeat(Math.random, 5));
 ```
+
+#### Set properties only if they don't exist
+
+Useful for passing defaults similarly to lodash's `_.defaults`.
+
+```js
+var defaults = R.flip(R.merge);
+
+// process.env.SECRET overwrites deadbeef if it exists
+defaults(process.env, {
+  SECRET: 'deadbeef'
+});
+```
