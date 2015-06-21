@@ -10,6 +10,7 @@
 - [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
 - [Use ramda-fantasy Future to wrap AJAX](#use-ramda-fantasy-future-to-wrap-ajax)
 - [Get n function calls as a list](#get-n-function-calls-as-a-list)
+- [Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
