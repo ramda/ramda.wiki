@@ -11,6 +11,7 @@
 - [Use ramda-fantasy Future to wrap AJAX](#use-ramda-fantasy-future-to-wrap-ajax)
 - [Get n function calls as a list](#get-n-function-calls-as-a-list)
 - [Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
+- [Get an object's method names](#get-an-objects-method-names)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -186,4 +187,19 @@ var defaults = R.flip(R.merge);
 defaults(process.env, {
   SECRET: 'deadbeef'
 });
+```
+
+#### Get an object's method names
+
+```js
+//  methodNames :: Object -> [String]
+var methodNames = R.compose(R.keys, R.pickBy(R.is(Function)));
+
+var obj = {
+  foo: true,
+  bar: function() {},
+  baz: function() {},
+};
+
+methodNames(obj); // => ['bar', 'baz']
 ```
