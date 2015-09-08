@@ -12,6 +12,7 @@
 - [Get n function calls as a list](#get-n-function-calls-as-a-list)
 - [Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
 - [Get an object's method names](#get-an-objects-method-names)
+- [Make an object out of keys, with values derived them](#make-an-object-out-of-keys-with-values-derived-them)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
