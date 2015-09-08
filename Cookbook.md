@@ -217,3 +217,10 @@ objFromKeys(fs.readFileSync, files);
 const objFromKeys = R.curry((fn, keys) =>
   R.zipObj(keys, R.map(fn, keys)))
 ```
+
+### Map keys of an object
+
+```
+const mapKeys = R.curry((fn, obj) =>
+  R.fromPairs(R.map(R.adjust(fn, 0), R.toPairs(obj))));
+```
