@@ -205,7 +205,7 @@ var obj = {
 methodNames(obj); // => ['bar', 'baz']
 ```
 
-#### Make an object out of keys, with values derived them
+#### Make an object out of keys, with values derived from them
 
 ```js
 const objFromKeys = (fn, keys) =>
