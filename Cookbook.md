@@ -213,6 +213,6 @@ objFromKeys(R.toUpper, ['a', 'b', 'c'])
 ```
 
 ```js
-const objFromKeys = (fn, keys) =>
-  R.zipObj(keys, R.map(fn, keys));
+const objFromKeys = R.curry((fn, keys) =>
+  R.zipObj(keys, R.map(fn, keys)))
 ```
