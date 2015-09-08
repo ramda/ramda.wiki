@@ -208,6 +208,11 @@ methodNames(obj); // => ['bar', 'baz']
 #### Make an object out of keys, with values derived from them
 
 ```js
+objFromKeys(R.toUpper, ['a', 'b', 'c'])
+// => { a: 'A', b: 'B', c: 'C' }
+```
+
+```js
 const objFromKeys = (fn, keys) =>
   R.zipObj(keys, R.map(fn, keys));
 ```
