@@ -203,3 +203,10 @@ var obj = {
 
 methodNames(obj); // => ['bar', 'baz']
 ```
+
+#### Make an object out of keys, with values derived them
+
+```js
+const objFromKeys = (fn, keys) =>
+  R.zipObj(keys, R.map(fn, keys));
+```
