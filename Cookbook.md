@@ -2,17 +2,17 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ## Recipes
 
-  - [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
-  - [Create a `list` function](#create-a-list-function)
-  - [indexBy](#indexby)
-  - [Mess with the DOM](#mess-with-the-dom)
-  - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
-  - [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
-  - [Use ramda-fantasy Future to wrap AJAX](#use-ramda-fantasy-future-to-wrap-ajax)
-  - [Get n function calls as a list](#get-n-function-calls-as-a-list)
-  - [Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
-  - [Get an object's method names](#get-an-objects-method-names)
-  - [Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
+- [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
+- [Create a `list` function](#create-a-list-function)
+- [indexBy](#indexby)
+- [Mess with the DOM](#mess-with-the-dom)
+- [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
+- [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
+- [Use ramda-fantasy Future to wrap AJAX](#use-ramda-fantasy-future-to-wrap-ajax)
+- [Get n function calls as a list](#get-n-function-calls-as-a-list)
+- [Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
+- [Get an object's method names](#get-an-objects-method-names)
+- [Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [Map keys of an object](#map-keys-of-an-object)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
