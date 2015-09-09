@@ -219,7 +219,7 @@ const objFromKeys = R.curry((fn, keys) =>
   R.zipObj(keys, R.map(fn, keys)))
 ```
 
-### Map keys of an object
+#### Map keys of an object
 
 ```
 const mapKeys = R.curry((fn, obj) =>
