@@ -221,7 +221,7 @@ const objFromKeys = R.curry((fn, keys) =>
 
 #### Map keys of an object
 
-```
+```js
 const mapKeys = R.curry((fn, obj) =>
   R.fromPairs(R.map(R.adjust(fn, 0), R.toPairs(obj))));
 ```
