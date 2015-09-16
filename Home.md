@@ -30,3 +30,4 @@
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
 * [Projects using Ramda](https://www.npmjs.com/browse/depended/ramda)
 * [Ramda logo emblazoned swag](http://www.zazzle.com/ninjawomandesigns) Shirts, mugs, stickers ...
+* [Ramda documentation in JSON format](https://github.com/raine/ramda-json-docs)
