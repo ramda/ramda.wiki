@@ -215,6 +215,7 @@ objFromKeys(fs.readFileSync, files);
 ```
 
 ```js
+//    objFromKeys :: (String -> a) -> [String] -> {String: a}
 const objFromKeys = R.curry((fn, keys) =>
   R.zipObj(keys, R.map(fn, keys)))
 ```
