@@ -54,6 +54,7 @@ Notes:
  * The indexing property values are coerced to strings.
 
 ```js
+//  indexBy :: String -> [Object] -> Object
 var indexBy = R.curry(function(prop, list) {
   return R.mapObj(R.head, R.groupBy(R.prop(prop), list));
 });
