@@ -50,7 +50,7 @@ Notes:
    behavior is unreliable: only one object is collected, and there's no
    guarantee as to which one would it be.
  * If one or more objects don't have the indexing property, the indexing
-   value is "undefined".
+   value is `undefined`.
  * The indexing property values are coerced to strings.
 
 ```js
