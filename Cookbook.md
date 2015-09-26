@@ -187,6 +187,7 @@ R.map(R.call, R.repeat(Math.random, 5));
 Useful for passing defaults similarly to lodash's `_.defaults`.
 
 ```js
+//  defaults :: Object -> Object -> Object
 var defaults = R.flip(R.merge);
 
 // process.env.SECRET overwrites deadbeef if it exists
