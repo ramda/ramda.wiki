@@ -34,6 +34,7 @@ pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 https://clojuredocs.org/clojure.core/list
 
 ```js
+//  list :: a... -> [a...]
 var list = R.unapply(R.identity);
 list(1, 2, 3); // => [1, 2, 3]
 ```
