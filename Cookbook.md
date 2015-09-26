@@ -228,7 +228,7 @@ objFromKeys(fs.readFileSync, files);
 #### Map keys of an object
 
 ```js
-//    mapKeys :: (String -> String) -> {String: *} -> {String: *}
+//    mapKeys :: (String -> String) -> Object -> Object
 const mapKeys = R.curry((fn, obj) =>
   R.fromPairs(R.map(R.adjust(fn, 0), R.toPairs(obj))));
 ```
