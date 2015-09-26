@@ -60,10 +60,10 @@ var indexBy = R.curry(function(prop, list) {
 });
 
 var list = [
-  { id: "xyz", title: "A" },
-  { id: "abc", title: "B" }
+  { id: 'xyz', title: 'A' },
+  { id: 'abc', title: 'B' }
 ];
-indexBy("id", list);
+indexBy('id', list);
 ```
 
 __Result__
