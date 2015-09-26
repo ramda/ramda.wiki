@@ -69,23 +69,18 @@ indexBy("id", list); // => {"abc": {"id": "abc", "title": "B"}, "xyz": {"id": "x
 
 ```js
 // Get all descendants that match selector
-//:: String, Node -> NodeList
 // Note: NodeList is array-like so you can run ramda list functions on it.
-var cssQuery = R.curry(function(selector, el){
-    return el.querySelectorAll(selector);
-});
+//  cssQuery :: String -> Node -> NodeList
+var cssQuery = R.invoker(1, 'querySelectorAll');
 
 // Mutate style properties on an element
-//:: String, String, Element -> Element
-var setStyle = R.curry(function(key, val, el){
-    el.style[key] = val;
-    return el;
-});
+//  setStyle :: String -> String -> Element -> Element
+var setStyle = R.assoc('style');
 
 //Make all paragraphs and anchors red
 R.pipe(
-    cssQuery('a, p'),
-    R.map(setStyle('color', 'red'))
+  cssQuery('a, p'),
+  R.map(setStyle('color', 'red'))
 )(document)
 ```
 
