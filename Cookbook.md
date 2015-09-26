@@ -63,7 +63,16 @@ var list = [
   { id: "xyz", title: "A" },
   { id: "abc", title: "B" }
 ];
-indexBy("id", list); // => {"abc": {"id": "abc", "title": "B"}, "xyz": {"id": "xyz", "title": "A"}}
+indexBy("id", list);
+```
+
+__Result__
+
+```json
+{
+  "abc": { "id": "abc", "title": "B" },
+  "xyz": { "id": "xyz", "title": "A" }
+}
 ```
 
 #### Mess with the DOM
