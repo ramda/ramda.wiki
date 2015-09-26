@@ -214,15 +214,15 @@ methodNames(obj); // => ['bar', 'baz']
 #### Make an object out of keys, with values derived from them
 
 ```js
-const files = ['diary.txt', 'shopping.txt'];
-objFromKeys(fs.readFileSync, files);
-// => { 'diary.txt': 'Dear diary...', ... }
-```
-
-```js
 //    objFromKeys :: (String -> a) -> [String] -> {String: a}
 const objFromKeys = R.curry((fn, keys) =>
   R.zipObj(keys, R.map(fn, keys)))
+```
+
+```js
+const files = ['diary.txt', 'shopping.txt'];
+objFromKeys(fs.readFileSync, files);
+// => { 'diary.txt': 'Dear diary...', ... }
 ```
 
 #### Map keys of an object
