@@ -25,6 +25,7 @@
 * [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - Gist: Browse docs from the command-line
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Browse Ramda functions with Alfred 2
 * [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Userscript: Live-filter docs by signature, function name, or type
+* [ramda-destruct](https://github.com/raine/ramda-destruct) - Clean up required or imported ramda functions 
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
