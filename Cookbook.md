@@ -233,3 +233,7 @@ objFromKeys(fs.readFileSync, files);
 const mapKeys = R.curry((fn, obj) =>
   R.fromPairs(R.map(R.adjust(fn, 0), R.toPairs(obj))));
 ```
+
+```js
+mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
+```
