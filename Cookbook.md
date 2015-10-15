@@ -4,7 +4,7 @@
 
 - [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
 - [Create a `list` function](#create-a-list-function)
-- [indexBy](#indexby)
+- [Index objects by property name](#index-objects-by-property-name)
 - [Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
 - [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
