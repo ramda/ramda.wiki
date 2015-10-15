@@ -39,7 +39,7 @@ var list = R.unapply(R.identity);
 list(1, 2, 3); // => [1, 2, 3]
 ```
 
-#### indexBy
+#### Index objects by property name
 
 Given a property name to index-by and a list of objects, each guaranteed to
 have the indexing property set, returns an object indexing the objects by
