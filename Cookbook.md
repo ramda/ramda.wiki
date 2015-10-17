@@ -239,7 +239,7 @@ const mapKeys = R.curry((fn, obj) =>
 mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
 ```
 
-#### Check if a list contains any of the strings in a list
+#### Problem: Do any of these strings appear in another list?
 
 ```js
 //    overlaps :: [a] -> [a] -> Boolean
