@@ -237,3 +237,14 @@ const mapKeys = R.curry((fn, obj) =>
 ```js
 mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
 ```
+
+#### Check if a list contains any of the strings in a list
+
+```js
+//    overlaps :: [a] -> [a] -> Boolean
+const overlaps = R.pipe(R.intersection, R.complement(R.isEmpty));
+```
+
+```js
+overlaps(['-v', '--verbose'], process.argv)
+```
