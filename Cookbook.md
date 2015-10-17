@@ -14,7 +14,7 @@
 - [Get an object's method names](#get-an-objects-method-names)
 - [Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [Map keys of an object](#map-keys-of-an-object)
-- [Check if a list contains any of the strings in a list](#check-if-a-list-contains-any-of-the-strings-in-a-list)
+- [Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
