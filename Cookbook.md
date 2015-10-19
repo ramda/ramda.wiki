@@ -247,5 +247,6 @@ const overlaps = R.pipe(R.intersection, R.complement(R.isEmpty));
 ```
 
 ```js
-overlaps(['-v', '--verbose'], process.argv)
+process.argv // ['node', 'script.js', '-v']
+overlaps(['-v', '--verbose'], process.argv) // true
 ```
