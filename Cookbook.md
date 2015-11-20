@@ -15,6 +15,7 @@
 - [Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [Map keys of an object](#map-keys-of-an-object)
 - [Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
+- [Get object size](#get-object-size)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -249,4 +250,34 @@ const overlaps = R.pipe(R.intersection, R.complement(R.isEmpty));
 ```js
 process.argv // ['node', 'script.js', '-v']
 overlaps(['-v', '--verbose'], process.argv) // true
+```
+
+#### Get object size
+
+```js
+//    objSize :: Object -> Number
+const objectSize = R.nAry(1, R.pipe(
+  R.when(R.is(Object), R.keys),
+  R.when(R.is(Boolean), R.cond([[R.equals(false), R.always(null)], [R.T, R.always(1)]])),
+  R.when(R.is(Number), R.toString),
+  R.ifElse(R.isNil, R.always(0), R.length)
+));
+```
+
+```js
+objSize(); // 0
+objSize(undefined); // 0
+objSize(null); // 0
+objSize(false); // 0
+objSize(true); // 1
+objSize(''); // 0
+objSize('foo'); // 3
+objSize(0); // 1
+objSize(13); // 2
+objSize(101); // 3
+objSize(0.01); // 4
+objSize({}); // 0
+objSize({foo:undefined, bar:undefined}); // 2
+objSize([]); // 0
+objSize([undefined, undefined]); // 2
 ```
