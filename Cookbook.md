@@ -256,7 +256,7 @@ overlaps(['-v', '--verbose'], process.argv) // true
 
 ```js
 //    objSize :: Object -> Number
-const objectSize = R.nAry(1, R.pipe(
+const objSize = R.nAry(1, R.pipe(
   R.when(R.is(Object), R.keys),
   R.when(R.is(Boolean), R.cond([[R.equals(false), R.always(null)], [R.T, R.always(1)]])),
   R.when(R.is(Number), R.toString),
