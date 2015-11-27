@@ -16,6 +16,7 @@
 - [Map keys of an object](#map-keys-of-an-object)
 - [Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [Get object size](#get-object-size)
+- [Get object by id](#get-object-by-id)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
