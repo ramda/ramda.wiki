@@ -281,3 +281,13 @@ objSize({foo:undefined, bar:undefined}); // 2
 objSize([]); // 0
 objSize([undefined, undefined]); // 2
 ```
+
+#### Get object by id
+
+```js
+//    findById :: String -> Array -> Object
+const findById = R.converge(
+  R.find,
+  [R.pipe(R.nthArg(0), R.propEq("id")), R.nthArg(1)]
+);
+```
