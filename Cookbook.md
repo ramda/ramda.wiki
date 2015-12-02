@@ -17,6 +17,7 @@
 - [Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [Get object size](#get-object-size)
 - [Get object by id](#get-object-by-id)
+- [Convert object to array](#convert-object-to-array)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -291,4 +292,13 @@ const findById = R.converge(
   R.find,
   [R.pipe(R.nthArg(0), R.propEq("id")), R.nthArg(1)]
 );
+```
+
+#### Convert object to array
+```javascript
+// convert :: {a} -> [{ word :: String, count :: a }]
+const convert = R.compose(R.map(R.zipObj(['word', 'count'])), R.toPairs);
+
+convert({I: 2, it: 4, that: 1});
+// => [{"count": 2, "word": "I"}, {"count": 4, "word": "it"}, {"count": 1, "word": "that"}]
 ```
