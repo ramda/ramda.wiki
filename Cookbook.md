@@ -4,7 +4,6 @@
 
 - [Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
 - [Create a `list` function](#create-a-list-function)
-- [Index objects by property name](#index-objects-by-property-name)
 - [Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
 - [Derivative of `R.props` for deep fields](#derivative-of-rprops-for-deep-fields)
@@ -18,6 +17,7 @@
 - [Get object size](#get-object-size)
 - [Get object by id](#get-object-by-id)
 - [Convert object to array](#convert-object-to-array)
+- [Create an incrementing or decrementing range of numbers with a step](#create-an-incrementing-or-decrementing-range-of-numbers-with-a-step)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
