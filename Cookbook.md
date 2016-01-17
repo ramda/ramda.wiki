@@ -278,3 +278,17 @@ rangeStep(2, 2, 8);   // [2, 4, 6, 8]
 rangeStep(0, 3, 10);  // [0, 3, 6, 9]
 rangeStep(3, -2, -3); // [3, 1, -1, -3]
 ```
+
+#### Filter an object using keys as well as values
+```javascript
+var filterWithKeys = (pred, obj) => R.pipe(
+  R.toPairs, 
+  R.filter(R.apply(pred)), 
+  R.fromPairs
+)(obj);
+
+filterWithKeys(
+  (key, val) => key.length === val, 
+  {red: 3, blue: 5, green: 5, yellow: 2}
+); //=> {"green": 5, "red": 3}
+```
