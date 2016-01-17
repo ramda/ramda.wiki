@@ -281,7 +281,7 @@ rangeStep(3, -2, -3); // [3, 1, -1, -3]
 
 #### Filter an object using keys as well as values
 ```javascript
-var filterWithKeys = (pred, obj) => R.pipe(
+const filterWithKeys = (pred, obj) => R.pipe(
   R.toPairs, 
   R.filter(R.apply(pred)), 
   R.fromPairs
