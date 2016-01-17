@@ -290,5 +290,5 @@ const filterWithKeys = (pred, obj) => R.pipe(
 filterWithKeys(
   (key, val) => key.length === val, 
   {red: 3, blue: 5, green: 5, yellow: 2}
-); //=> {"green": 5, "red": 3}
+); //=> {red: 3, green: 5}
 ```
