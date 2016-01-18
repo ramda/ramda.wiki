@@ -13,6 +13,7 @@
 - [Get an object's method names](#get-an-objects-method-names)
 - [Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [Map keys of an object](#map-keys-of-an-object)
+- [Rename keys of an object](#rename-keys-of-an-object)
 - [Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [Get object size](#get-object-size)
 - [Get object by id](#get-object-by-id)
@@ -203,6 +204,34 @@ const mapKeys = R.curry((fn, obj) =>
 
 ```js
 mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
+```
+
+#### Rename keys of an object
+
+```js
+/**
+ * Creates a new object with the own properties of the provided object, but the
+ * keys renamed according to the keysMap object as `{oldKey: newKey}`.
+ * When some key is not found in the keysMap, then it's passed as-is.
+ *
+ * Keep in mind that in the case of keys conflict is behaviour undefined and
+ * the result may vary between various JS engines!
+ *
+ * @sig {a: b} -> {a: *} -> {b: *}
+ */
+const renameKeys = R.curry((keysMap, obj) => {
+  return R.reduce((acc, key) => {
+    acc[keysMap[key] || key] = obj[key]
+    return acc
+  }, {}, R.keys(obj))
+})
+```
+
+```js
+const input = { firstName: 'Elisia', age: 22, type: 'human' }
+
+renameKeys({ firstName 'name', type: 'kind', foo: 'bar' })(input)
+//=> { name: 'Elisia', age: 22, kind: 'human' }
 ```
 
 #### Problem: Do any of these strings appear in another list?
