@@ -7,7 +7,7 @@ What Ramda's functions are also known as in other languages and libraries:
 | [`all`](https://ramdajs.com/docs/#all)                 | `every`                              |
 | [`always`](https://ramdajs.com/docs/#always)           | `const`, `constant`                  |
 | [`any`](https://ramdajs.com/docs/#any)                 | `some`                               |
-| [`chain`](https://ramdajs.com/docs/#chain)             | `flatMap`                            |
+| [`chain`](https://ramdajs.com/docs/#chain)             | `flatMap`, `bind`                    |
 | [`head`](https://ramdajs.com/docs/#chain)              | `first`, `car`                       |
 | [`reduce`](https://ramdajs.com/docs/#reduce)           | `foldl`                              |
 | [`reduceRight`](https://ramdajs.com/docs/#reduceRight) | `foldr`                              |
