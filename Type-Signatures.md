@@ -447,7 +447,7 @@ parameter, and even every value of each list.[^strong-types]  But
 that's true of our type signatures in general.  When we require `[a]`
 in a signature, there's no way to guarantee that the user will not
 pass us `[1, 2, 'a', false, undefined, [42, 43], {foo: bar}, new
-Date], null`.  So our entire type annotation is descriptive and
+Date, null]`.  So our entire type annotation is descriptive and
 aspirational rather than compiler-enforced, as it would be in, say,
 Haskell.
 
