@@ -12,7 +12,7 @@ Lens s a = Functor f => (a -> f a) -> s -> f s
 ```
 
 For people coming to Ramda from other FP languages, these probably
-look familiar, but to Javascript developers, they gan be pure
+look familiar, but to Javascript developers, they can be pure
 gobbledy-gook.  Here we describe how to read these in the Ramda
 documentation and how to use them for your own code.
 
