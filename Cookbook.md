@@ -19,6 +19,7 @@
 - [Get object by id](#get-object-by-id)
 - [Convert object to array](#convert-object-to-array)
 - [Create an incrementing or decrementing range of numbers with a step](#create-an-incrementing-or-decrementing-range-of-numbers-with-a-step)
+- [Filter an object using keys as well as values](#filter-an-object-using-keys-as-well-as-values)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
