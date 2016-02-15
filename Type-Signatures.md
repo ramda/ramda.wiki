@@ -3,7 +3,7 @@ Type Signatures
 
 (_or "What are all those funny arrows about?"_)
 
-Looking at the documentation for [Ramda's `over` function][ov], the
+Looking at the documentation for Ramda's [`over`][ov] function, the
 first thing we see are two lines that look like this:
 
 ```js
@@ -12,7 +12,7 @@ Lens s a = Functor f => (a -> f a) -> s -> f s
 ```
 
 For people coming to Ramda from other FP languages, these probably
-look familiar, but to Javascript developers, they can be pure
+look familiar, but to JavaScript developers, they can be pure
 gobbledy-gook.  Here we describe how to read these in the Ramda
 documentation and how to use them for your own code.
 
@@ -21,9 +21,9 @@ documentation and how to use them for your own code.
 Named Types
 -----------
 
-Many ML-influenced languages, including Haskell, use a standard method
-of describing the signatures of their functions.  As functional
-programming becomes more common in Javascript, this style of
+Many [ML](https://en.wikipedia.org/wiki/ML_(programming_language))-influenced languages, including Haskell, use a standard method
+of describing the signatures of their functions. As functional
+programming becomes more common in JavaScript, this style of
 signatures is slowly becoming almost standard.  We borrow and adapt
 the Haskell version for Ramda.
 
@@ -59,15 +59,15 @@ const charAt = (pos, word) => word.charAt(pos);
 charAt(9, 'mississippi'); //=> 'p'
 ```
 
-In this one, the function accepts two parameters, a position -- which
-is a `Number` -- and a word -- which is a `String` -- and it returns a
+In this one, the function accepts two parameters, a position – which
+is a `Number` – and a word – which is a `String` – and it returns a
 single-character `String` or the empty `String`.
 
-In Javascript, unlike in Haskell, not all functions accept only a
+In JavaScript, unlike in Haskell, not all functions accept only a
 single parameter.  To show a function which requires two parameters,
 we separate the two input parameters with a comma and wrap the group
 in parentheses:  `(Number, String)`.  As with many languages,
-Javascript function parameters are positional, so the order matters.
+JavaScript function parameters are positional, so the order matters.
 `(String, Number)` has an entirely different meaning.
 
 Of course for a function that takes three parameters, we just extend
@@ -441,7 +441,7 @@ code, sometimes "`⇒`" in other documentation.)  `Ord a ⇒ [a] → a` says
 that maximum takes a collection of elements of some type, but that
 type must adhere to `Ord`.
 
-In the dynamically-typed Javascript, there is no simple way to
+In the dynamically-typed JavaScript, there is no simple way to
 _enforce_ this type constraint without adding type-checking to every
 parameter, and even every value of each list.[^strong-types]  But
 that's true of our type signatures in general.  When we require `[a]`
@@ -452,7 +452,7 @@ aspirational rather than compiler-enforced, as it would be in, say,
 Haskell.
 
 The most common type-constraints on Ramda functions are those
-specified by the Javascript [FantasyLand specification][fl].
+specified by the JavaScript [FantasyLand specification][fl].
 
 When we discussed a `map` function earlier, we talked only about
 mapping a function over a list of values.  But the idea of mapping is
@@ -497,10 +497,10 @@ supplied for this function to operate correctly.
   too far afield.
 
   [^strong-types]: There are some very good tools that address this
-  shortcoming of Javascript, including in-language techniques such as
-  Ramda's sister project, [Sanctuary][sa], extensions of Javascript to
+  shortcoming of JavaScript, including in-language techniques such as
+  Ramda's sister project, [Sanctuary][sa], extensions of JavaScript to
   be more strongly typed, such as [flow][fw] and [TypeScript][ts], and
-  more strongly-typed languages that compile to Javascript such as
+  more strongly-typed languages that compile to JavaScript such as
   [ClojureScript][cs], [Elm][el], and [PureScript][ps].
 
 
@@ -538,7 +538,7 @@ Ramda Miscellani
 ### Variadic Functions ###
 
 There are several issues involved in porting this style signature from
-Haskell to Javascript.  The Ramda team has solved them on an _ad hoc_
+Haskell to JavaScript.  The Ramda team has solved them on an _ad hoc_
 basis, and these solutions are still [subject to change][ct].
 
 In Haskell, all functions have a fixed arity.  But Javsacript has to
@@ -585,7 +585,7 @@ as `a` or `b`.  This change might happen at any time.
 
 ### Simple Objects ###
 
-There are several ways we could choose to represent plain Javascript
+There are several ways we could choose to represent plain JavaScript
 objects.  Clearly we could just say `Object`, but there are times when
 something else seems to be called for.  When an object is used as a
 dictionary of like-typed values (as opposed to its other role as a
