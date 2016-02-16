@@ -348,5 +348,14 @@ var diffObjs = pipe(
   })
 );
 
-diffObjs({a: 1, c: 5, d: 4 }, {a: 1, b: 2, d: 7}); // => {"common": {"a": 1}, "difference": {"d": {"leftValue": 4, "rightValue": 7}}, "onlyOnLeft": {"c": 5}, "onlyOnRight": {"b": 2}}
+diffObjs({a: 1, c: 5, d: 4 }, {a: 1, b: 2, d: 7});
+/* =>
+{
+    "common": { "a": 1 },
+    "difference": {
+       "d": { "leftValue": 4, "rightValue": 7 }
+    },
+    "onlyOnLeft": { "c": 5 },
+    "onlyOnRight": { "b": 2 }
+}
 ```
