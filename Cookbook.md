@@ -324,6 +324,9 @@ filterWithKeys(
 ```
 
 #### diffObjs - diffing objects (similar to Guava's Maps.Difference)
+
+See http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/collect/Maps.html#difference%28java.util.Map,%20java.util.Map%29
+
 ```javascript
 var groupObjBy = curry(pipe(
   // Call groupBy with the object as pairs, passing only the value to the key function
