@@ -426,7 +426,7 @@ operation that works with `<`.
 
 
 ```js
-// maximum :: Ord a => [a] => a
+// maximum :: Ord a => [a] -> a
 const maximum = vals => reduce((curr, next) => next > curr ? next : curr,
                              head(vals), tail(vals))
 maximum([3, 1, 4, 1]); //=> 4
