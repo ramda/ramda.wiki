@@ -362,3 +362,17 @@ diffObjs({a: 1, c: 5, d: 4 }, {a: 1, b: 2, d: 7});
     "onlyOnRight": { "b": 2 }
 }
 ```
+
+#### Convert a list of property-lists (with header) into a list of objects
+```javascript
+const tsv = [
+  ['name',  'age', 'drink'], 
+  ['john',   23,   'wine'], 
+  ['maggie', 45,   'water']
+];
+compose(apply(lift(zipObj)), splitAt(1))(tsv); //=>
+// [
+//   {"age": 23, "drink": "wine", "name": "john"},
+//   {"age": 45, "drink": "water", "name": "maggie"}
+// ]
+```
