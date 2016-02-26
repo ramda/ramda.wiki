@@ -20,6 +20,8 @@
 - [Convert object to array](#convert-object-to-array)
 - [Create an incrementing or decrementing range of numbers with a step](#create-an-incrementing-or-decrementing-range-of-numbers-with-a-step)
 - [Filter an object using keys as well as values](#filter-an-object-using-keys-as-well-as-values)
+- [diffObjs - diffing objects (similar to Guava's Maps.Difference)](#diffobjs---diffing-objects-similar-to-guavas-mapsdifference)
+- [Convert a list of property-lists (with header) into a list of objects](#convert-a-list-of-property-lists-with-header-into-a-list-of-objects)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
