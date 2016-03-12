@@ -188,7 +188,7 @@ methodNames(obj); // => ['bar', 'baz']
 ```js
 //    objFromKeys :: (String -> a) -> [String] -> {String: a}
 const objFromKeys = R.curry((fn, keys) =>
-  R.zipObj(keys, R.map(fn, keys)))
+  R.zipObj(keys, R.map(fn, keys)));
 ```
 
 ```js
@@ -224,10 +224,10 @@ mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
  */
 const renameKeys = R.curry((keysMap, obj) => {
   return R.reduce((acc, key) => {
-    acc[keysMap[key] || key] = obj[key]
-    return acc
-  }, {}, R.keys(obj))
-})
+    acc[keysMap[key] || key] = obj[key];
+    return acc;
+  }, {}, R.keys(obj));
+});
 ```
 
 ```js
