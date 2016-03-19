@@ -156,7 +156,7 @@ R.map(R.call, R.repeat(Math.random, 5));
 
 #### Set properties only if they don't exist
 
-Useful for passing defaults similarly to lodash's `_.defaults`.
+Useful for passing defaults, similar to lodash's `_.defaults`.
 
 ```js
 //  defaults :: Object -> Object -> Object
