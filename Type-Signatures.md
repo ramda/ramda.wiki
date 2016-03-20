@@ -49,7 +49,7 @@ with the name of the function, then the separator "`::`" and then the
 actual description of the functions. It should be fairly clear what the
 syntax of that description is. The input of the function is supplied,
 then an arrow, then the output. You will generally see the arrow written
-as above, "`->`", in source code, and as "`?`" in output
+as above, "`->`", in source code, and as "`→`" in output
 documentation. They mean exactly the same thing.
 
 What we put before and after the arrow are the _Types_ of the
@@ -175,7 +175,7 @@ const applyCalculation = (calc, nbrs) => nbrs.map(nbr => calc(nbr));
 applyCalculation(n => 3 * n + 1, [1, 2, 3, 4]); //=> [4, 7, 10, 13]
 ```
 
-Here the function `calc` is described by `(Number ? Number)` It is
+Here the function `calc` is described by `(Number → Number)` It is
 just like our top-level function signatures, merely wrapped in
 parentheses to properly group it as an individual unit. We can do the
 same thing with a function returned from another function:
@@ -192,8 +192,8 @@ afterSalesTax(152.83); //=> 162.53
 `makeTaxCalculator` accepts a tax rate, expressed as a percentage (type
 `Number`, and returns a new function, which itself accepts a `Number`
 and returns a `Number`. Again, we describe the function returned by
-`(Number ? Number)`, which makes the signature of the whole function
-`Number ? (Number ? Number)`.
+`(Number → Number)`, which makes the signature of the whole function
+`Number → (Number → Number)`.
 
 
 
@@ -222,20 +222,20 @@ calculateTax(8.875, 49.95); //=> 54.38
 This curried function can be used either by supplying both parameters up
 front and getting back a value, or by supplying just one and getting
 back a function that is looking for the second one. For this we use
-`Number ? Number ? Number`. In Haskell, the ambiguity is resolved
+`Number → Number → Number`. In Haskell, the ambiguity is resolved
 quite simply: the arrows bind to the right, and all functions take a
 single parameter, although there is some syntactic sleight of hand to
 make it feel as though you can call them with multiple parameters.
 
 In Ramda, the ambiguity is not resolved until we call the function. When
 we call `calculateTax(6.35)`, since we have chosen not to supply the
-second parameter, we get back the final `Number ? Number` part of the
+second parameter, we get back the final `Number → Number` part of the
 signature. When we call `calculateTax(8.875, 49.95)`, we have supplied
 the first two `Number` parameters, and so get back only the final
 `Number`.
 
 The signatures of curried functions always look like this, a sequence of
-Types separated by '`?`'s. Because some of those types might
+Types separated by '`→`'s. Because some of those types might
 themselved be functions, there might be parenthesized substructures
 which themselves have arrows. This would be perfectly acceptable:
 
@@ -250,7 +250,7 @@ can learn a fair bit about such a function from its type signature. It
 accepts three functions and an `Object` and returns a `String`. The
 first function it accepts itself takes a `Boolean` and a `Number` and
 returns a `String`. Note that this is not described here as a curried
-function (or it would have been written as `(Boolean ? Number ?
+function (or it would have been written as `(Boolean → Number →
 String)`.) The second function parameter accepts an `Object` and returns
 a `Boolean`, and the third accepts an `Object` and returns a `Number`.
 
@@ -263,7 +263,7 @@ us.
 
 [^curry-desc]: For people coming from other languages, Ramda's
 currying is perhaps somewhat different than you're used to:  If `f ::
-(A, B, C) ? D` and `g = curry(f)`, then `g(a)(b)(c) == g(a)(b, c) ==
+(A, B, C) → D` and `g = curry(f)`, then `g(a)(b)(c) == g(a)(b, c) ==
 g(a, b)(c) == g(a, b, c) == f(a, b, c)`.
 
 
@@ -329,8 +329,8 @@ to use the same variable for them.
 
 But there is nothing to say that two different variables can't sometimes
 point to the same types. `map(n => n * n, [1, 2, 3]); //=> [1, 4, 9]` is
-`(Number ? Number) ? [Number] ? [Number]`, so if we're to match
-`(a ? b) -> [a] ? [b]`, then both `a` and `b` point to `Number`.
+`(Number → Number) → [Number] → [Number]`, so if we're to match
+`(a → b) → [a] → [b]`, then both `a` and `b` point to `Number`.
 This is not a problem. We still have two different type variables since
 there will be cases where they are not the same.
 
@@ -413,7 +413,7 @@ types for those are simplified by using a type alias:
 We'll try to break down that complex value a little later, but for now,
 it should be clear enough that whatever `Lens s a` represents,
 underneath it is just an alias for the complicated expression, `Functor
-f ? (a ? f a) ? s ? f s`.
+f ⇒ (a → f a) → s → f s`.
 
 
 
@@ -443,7 +443,7 @@ new Date('1776-07-04')]); //=> new Date("1867-07-01")
 
 This description [^maximum-note] adds a _constraint section_ at the
 beginning, separated from the rest by a right double arrow ("`=>`" in
-code, sometimes "`?`" in other documentation.) `Ord a ? [a] ? a`
+code, sometimes "`⇒`" in other documentation.) `Ord a ⇒ [a] → a`
 says that maximum takes a collection of elements of some type, but that
 type must adhere to `Ord`.
 
@@ -664,8 +664,8 @@ Lens s a -> (a -> a) -> s -> s
 Lens s a = Functor f => (a -> f a) -> s -> f s
 ```
 
-We start with the type alias, `Lens s a = Functor f ? (a ? f a) ?
-s ? f s`. This tells us that the type `Lens` is parameterized by two
+We start with the type alias, `Lens s a = Functor f ⇒ (a → f a) →
+s → f s`. This tells us that the type `Lens` is parameterized by two
 generic variables, `s`, and `a`. We know that there is a constraint on
 the type of the `f` variable used in a `Lens`: it must be a `Functor`.
 With that in mind, we see that a `Lens` is a curried function of two
