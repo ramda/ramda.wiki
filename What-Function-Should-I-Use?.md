@@ -3,7 +3,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | Type | Action | Function
 | --- | --- | --- |
 | List | I want to change every value | [map]
-| | I want access to the index of each element when iterating over a list | [addIndex]
+| | I want to receive the index of each element along with the value when iterating over a list | [addIndex]
 | | I want to pull a property off each value | [pluck]
 | | I want to select values based on custom logic | [filter]
 | | I want to select values from a specific index range | [slice]
