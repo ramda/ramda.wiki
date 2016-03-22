@@ -62,8 +62,9 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to combine two lists into a list of pairs | [zip]
 | | I want to combine two lists into a list of pairs based on custom logic | [zipWith]
 |Object| I want to change every value | [map] / [mapObjIndexed]
-| | I want to select a specific key | [prop] / [path]
-| | I want to select a specific key and return a default if it is not found | [propOr] / [pathOr]
+| | I want to select a specific key's value | [prop] / [path]
+| | I want to select a specific key's value or return a default if it is not found | [propOr] / [pathOr]
+| | I want to select specific keys' values | [props]
 | | I want to select specific keys | [pick] / [pickAll]
 | | I want to select keys based on custom logic | [filter] / [pickBy]
 | | I want to remove a specific key | [dissoc] / [dissocPath]
@@ -217,6 +218,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [propOr]: http://ramdajs.com/0.19.0/docs/#propOr
 [propSatisfies]: http://ramdajs.com/0.19.0/docs/#propSatisfies
 [prop]: http://ramdajs.com/0.19.0/docs/#prop
+[props]: http://ramdajs.com/0.19.0/docs/#props
 [range]: http://ramdajs.com/0.19.0/docs/#range
 [reduceRight]: http://ramdajs.com/0.19.0/docs/#reduceRight
 [reduce]: http://ramdajs.com/0.19.0/docs/#reduce
