@@ -50,6 +50,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to split at a specific index | [splitAt]
 | | I want to split based on custom logic | [splitBy]
 | | I want to split into chunks of a specific length |  [splitEvery]
+| | I want to reverse | [reverse]
 | | I want to sort | [sort]
 | | I want to sort based on custom logic | [sortBy]
 | | I want to concatenate two lists | [concat]
@@ -223,6 +224,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [reduceRight]: http://ramdajs.com/0.19.0/docs/#reduceRight
 [reduce]: http://ramdajs.com/0.19.0/docs/#reduce
 [reject]: http://ramdajs.com/0.19.0/docs/#reject
+[reverse]: http://ramdajs.com/0.19.0/docs/#reverse
 [scan]: http://ramdajs.com/0.19.0/docs/#scan
 [slice]: http://ramdajs.com/0.19.0/docs/#slice
 [sortBy]: http://ramdajs.com/0.19.0/docs/#sortBy
