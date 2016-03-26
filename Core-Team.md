@@ -1,0 +1,3 @@
+  - Scott Sauyet (gh: [@CrossEye](https://github.com/CrossEye), npm: [@crosseye](https://www.npmjs.com/~crosseye))
+  - Michael Hurley (gh: [@buzzdecafe](https://github.com/buzzdecafe), npm: [@buzzdecafe](https://www.npmjs.com/~buzzdecafe))
+  - David Chambers (gh: [@davidchambers](https://github.com/davidchambers), npm: [@davidchambers](https://www.npmjs.com/~davidchambers))
