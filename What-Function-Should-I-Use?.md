@@ -110,7 +110,18 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to bind to a specific context | [bind]
 | | I want to lift a function | [lift] / [liftN]
 | | I want to memoize | [memoize]
-| relation | I want to compare for value equality | [equals]
+| Logic | I want apply a function based on conditional logic | [ifElse] / [cond] / [unless] / [when]
+| | I want to negate a value | [not]
+| | I want to know if either of two values are truthy | [or]
+| | I want to know if two values are truthy | [and]
+| | I want to invert a predicate function | [complement]
+| | I want to know if a value satisfies at least one of two predicates | [either]
+| | I want to know if a value satisfies two predicates | [both]
+| | I want to know if a value satisfies at least one of a list of predicates | [anyPass]
+| | I want to know if a value satisfies at every one of a list of predicates | [allPass]
+| | I want to produce and empty value | [empty]
+| | I want to know if a value is empty | [isEmpty]
+| Relation | I want to compare for value equality | [equals]
 | | I want to compare for reference equality | [identical]
 | | I want to know if a value is less than another | [lt]
 | | I want to know if a value is less than or equal to another | [lte]
@@ -125,17 +136,23 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [adjust]: http://ramdajs.com/0.19.0/docs/#adjust
 [allUniq]: http://ramdajs.com/0.19.0/docs/#allUniq
 [all]: http://ramdajs.com/0.19.0/docs/#all
+[allPass]: http://ramdajs.com/0.19.0/docs/#allPass
+[and]: http://ramdajs.com/0.19.0/docs/#and
 [any]: http://ramdajs.com/0.19.0/docs/#any
+[anyPass]: http://ramdajs.com/0.19.0/docs/#anyPass
 [append]: http://ramdajs.com/0.19.0/docs/#append
 [apply]: http://ramdajs.com/0.19.0/docs/#apply
 [assocPath]: http://ramdajs.com/0.19.0/docs/#assocPath
 [assoc]: http://ramdajs.com/0.19.0/docs/#assoc
 [binary]: http://ramdajs.com/0.19.0/docs/#binary
 [bind]: http://ramdajs.com/0.19.0/docs/#bind
+[both]: http://ramdajs.com/0.19.0/docs/#both
 [clone]: http://ramdajs.com/0.19.0/docs/#clone
-[composeP]: http://ramdajs.com/0.19.0/docs/#composeP
+[complement]: http://ramdajs.com/0.19.0/docs/#complement
 [compose]: http://ramdajs.com/0.19.0/docs/#compose
+[composeP]: http://ramdajs.com/0.19.0/docs/#composeP
 [concat]: http://ramdajs.com/0.19.0/docs/#concat
+[cond]: http://ramdajs.com/0.19.0/docs/#cond
 [converge]: http://ramdajs.com/0.19.0/docs/#converge
 [curry]: http://ramdajs.com/0.19.0/docs/#curry
 [differenceWith]: http://ramdajs.com/0.19.0/docs/#differenceWith
@@ -146,7 +163,9 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [dropLast]: http://ramdajs.com/0.19.0/docs/#dropLast
 [dropWhile]: http://ramdajs.com/0.19.0/docs/#dropWhile
 [drop]: http://ramdajs.com/0.19.0/docs/#drop
+[either]: http://ramdajs.com/0.19.0/docs/#either
 [eqProps]: http://ramdajs.com/0.19.0/docs/#eqProps
+[empty]: http://ramdajs.com/0.19.0/docs/#empty
 [equals]: http://ramdajs.com/0.19.0/docs/#equals
 [evolve]: http://ramdajs.com/0.19.0/docs/#evolve
 [filter]: http://ramdajs.com/0.19.0/docs/#filter
@@ -163,6 +182,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [head]: http://ramdajs.com/0.19.0/docs/#head
 [identical]: http://ramdajs.com/0.19.0/docs/#identical
 [identity]: http://ramdajs.com/0.19.0/docs/#identity
+[ifElse]: http://ramdajs.com/0.19.0/docs/#ifElse
 [indexOf]: http://ramdajs.com/0.19.0/docs/#indexOf
 [init]: http://ramdajs.com/0.19.0/docs/#init
 [insertAll]: http://ramdajs.com/0.19.0/docs/#insertAll
@@ -170,6 +190,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [intersectionWith]: http://ramdajs.com/0.19.0/docs/#intersectionWith
 [intersection]: http://ramdajs.com/0.19.0/docs/#intersection
 [invoker]: http://ramdajs.com/0.19.0/docs/#invoker
+[isEmpty]: http://ramdajs.com/0.19.0/docs/#isEmpty
 [juxt]: http://ramdajs.com/0.19.0/docs/#juxt
 [keysIn]: http://ramdajs.com/0.19.0/docs/#keysIn
 [keys]: http://ramdajs.com/0.19.0/docs/#keys
@@ -198,10 +219,12 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [min]: http://ramdajs.com/0.19.0/docs/#min
 [nAry]: http://ramdajs.com/0.19.0/docs/#nAry
 [none]: http://ramdajs.com/0.19.0/docs/#none
+[not]: http://ramdajs.com/0.19.0/docs/#not
 [nth]: http://ramdajs.com/0.19.0/docs/#nth
 [objOf]: http://ramdajs.com/0.19.0/docs/#objOf
 [omit]: http://ramdajs.com/0.19.0/docs/#omit
 [once]: http://ramdajs.com/0.19.0/docs/#once
+[or]: http://ramdajs.com/0.19.0/docs/#or
 [partialRight]: http://ramdajs.com/0.19.0/docs/#partialRight
 [partial]: http://ramdajs.com/0.19.0/docs/#partial
 [pathEq]: http://ramdajs.com/0.19.0/docs/#pathEq
@@ -247,11 +270,13 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [union]: http://ramdajs.com/0.19.0/docs/#union
 [uniqWith]: http://ramdajs.com/0.19.0/docs/#uniqWith
 [uniq]: http://ramdajs.com/0.19.0/docs/#uniq
+[unless]: http://ramdajs.com/0.19.0/docs/#unless
 [update]: http://ramdajs.com/0.19.0/docs/#update
 [useWith]: http://ramdajs.com/0.19.0/docs/#useWith
 [valuesIn]: http://ramdajs.com/0.19.0/docs/#valuesIn
 [values]: http://ramdajs.com/0.19.0/docs/#values
 [whereEq]: http://ramdajs.com/0.19.0/docs/#whereEq
+[when]: http://ramdajs.com/0.19.0/docs/#when
 [where]: http://ramdajs.com/0.19.0/docs/#where
 [without]: http://ramdajs.com/0.19.0/docs/#without
 [zipObj]: http://ramdajs.com/0.19.0/docs/#zipObj
