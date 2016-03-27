@@ -119,7 +119,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to know if a value satisfies two predicates | [both]
 | | I want to know if a value satisfies at least one of a list of predicates | [anyPass]
 | | I want to know if a value satisfies at every one of a list of predicates | [allPass]
-| | I want to produce and empty value | [empty]
+| | I want to produce an empty value | [empty]
 | | I want to know if a value is empty | [isEmpty]
 | Relation | I want to compare for value equality | [equals]
 | | I want to compare for reference equality | [identical]
