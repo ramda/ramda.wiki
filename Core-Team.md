@@ -1,4 +1,4 @@
   - Scott Sauyet (gh: [@CrossEye](https://github.com/CrossEye), npm: [@crosseye](https://www.npmjs.com/~crosseye))
   - Michael Hurley (gh: [@buzzdecafe](https://github.com/buzzdecafe), npm: [@buzzdecafe](https://www.npmjs.com/~buzzdecafe))
   - David Chambers (gh: [@davidchambers](https://github.com/davidchambers), npm: [@davidchambers](https://www.npmjs.com/~davidchambers))
-  - Asaf Romano (gh: [@asaf-romano](https://github.com/asaf-romano), npm: [@aromano](https://www.npmjs.com/~aromano)
+  - Asaf Romano (gh: [@asaf-romano](https://github.com/asaf-romano), npm: [@aromano](https://www.npmjs.com/~aromano))
