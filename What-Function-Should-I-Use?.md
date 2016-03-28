@@ -139,7 +139,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to multiple two numbers | [multiply]
 | | I want to divide one number by another | [divide]
 | | I want to negate a number | [negate]
-| | I want to divide one number by another and get the remainder | modulo / mathMod
+| | I want to divide one number by another and get the remainder | [modulo] / [mathMod]
 
 [add]: http://ramdajs.com/0.19.0/docs/#add
 [addIndex]: http://ramdajs.com/0.19.0/docs/#addIndex
