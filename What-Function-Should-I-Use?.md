@@ -21,6 +21,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to remove values from the end | [dropLast]
 | | I want to remove values from the end based on custom logic | [dropLastWhile]
 | | I want to compute the sum | [sum]
+| | I want to compute the product | [product]
 | | I want to compute the average | [mean]
 | | I want to compute the median | [median]
 | | I want to compute based on custom logic and only output the final value | [reduce] / [reduceRight]
@@ -131,7 +132,16 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to find the smallest of two values based on custom logic | [minBy]
 | | I want to find the largest of two values | [max]
 | | I want to find the largest of two values based on custom logic | [maxBy]
+| Maths | I want to increment a number by one | [inc]
+| | I want to decrement a number by one | [dec]
+| | I want to add two numbers | [add]
+| | I want to subtract one number from another | [subtract]
+| | I want to multiple two numbers | [multiply]
+| | I want to divide one number by another | [divide]
+| | I want to negate a number | [negate]
+| | I want to divide one number by another and get the remainder | modulo / mathMod
 
+[add]: http://ramdajs.com/0.19.0/docs/#add
 [addIndex]: http://ramdajs.com/0.19.0/docs/#addIndex
 [adjust]: http://ramdajs.com/0.19.0/docs/#adjust
 [allUniq]: http://ramdajs.com/0.19.0/docs/#allUniq
@@ -155,10 +165,12 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [cond]: http://ramdajs.com/0.19.0/docs/#cond
 [converge]: http://ramdajs.com/0.19.0/docs/#converge
 [curry]: http://ramdajs.com/0.19.0/docs/#curry
+[dec]: http://ramdajs.com/0.19.0/docs/#dec
 [differenceWith]: http://ramdajs.com/0.19.0/docs/#differenceWith
 [difference]: http://ramdajs.com/0.19.0/docs/#difference
 [dissocPath]: http://ramdajs.com/0.19.0/docs/#dissocPath
 [dissoc]: http://ramdajs.com/0.19.0/docs/#dissoc
+[divide]: http://ramdajs.com/0.19.0/docs/#divide
 [dropLastWhile]: http://ramdajs.com/0.19.0/docs/#dropLastWhile
 [dropLast]: http://ramdajs.com/0.19.0/docs/#dropLast
 [dropWhile]: http://ramdajs.com/0.19.0/docs/#dropWhile
@@ -183,6 +195,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [identical]: http://ramdajs.com/0.19.0/docs/#identical
 [identity]: http://ramdajs.com/0.19.0/docs/#identity
 [ifElse]: http://ramdajs.com/0.19.0/docs/#ifElse
+[inc]: http://ramdajs.com/0.19.0/docs/#inc
 [indexOf]: http://ramdajs.com/0.19.0/docs/#indexOf
 [init]: http://ramdajs.com/0.19.0/docs/#init
 [insertAll]: http://ramdajs.com/0.19.0/docs/#insertAll
@@ -207,6 +220,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [lte]: http://ramdajs.com/0.19.0/docs/#lte
 [mapObjIndexed]: http://ramdajs.com/0.19.0/docs/#mapObjIndexed
 [map]: http://ramdajs.com/0.19.0/docs/#map
+[mathMod]: http://ramdajs.com/0.19.0/docs/#mathMod
 [maxBy]: http://ramdajs.com/0.19.0/docs/#maxBy
 [max]: http://ramdajs.com/0.19.0/docs/#max
 [mean]: http://ramdajs.com/0.19.0/docs/#mean
@@ -217,7 +231,10 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [merge]: http://ramdajs.com/0.19.0/docs/#merge
 [minBy]: http://ramdajs.com/0.19.0/docs/#minBy
 [min]: http://ramdajs.com/0.19.0/docs/#min
+[modulo]: http://ramdajs.com/0.19.0/docs/#modulo
+[multiply]: http://ramdajs.com/0.19.0/docs/#multiply
 [nAry]: http://ramdajs.com/0.19.0/docs/#nAry
+[negate]: http://ramdajs.com/0.19.0/docs/#negate
 [none]: http://ramdajs.com/0.19.0/docs/#none
 [not]: http://ramdajs.com/0.19.0/docs/#not
 [nth]: http://ramdajs.com/0.19.0/docs/#nth
@@ -238,6 +255,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [pipe]: http://ramdajs.com/0.19.0/docs/#pipe
 [pluck]: http://ramdajs.com/0.19.0/docs/#pluck
 [prepend]: http://ramdajs.com/0.19.0/docs/#prepend
+[product]: http://ramdajs.com/0.19.0/docs/#product
 [propEq]: http://ramdajs.com/0.19.0/docs/#propEq
 [propOr]: http://ramdajs.com/0.19.0/docs/#propOr
 [propSatisfies]: http://ramdajs.com/0.19.0/docs/#propSatisfies
@@ -255,6 +273,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [splitAt]: http://ramdajs.com/0.19.0/docs/#splitAt
 [splitBy]: http://ramdajs.com/0.19.0/docs/#splitBy
 [splitEvery]: http://ramdajs.com/0.19.0/docs/#splitEvery
+[subtract]: http://ramdajs.com/0.19.0/docs/#subtract
 [sum]: http://ramdajs.com/0.19.0/docs/#sum
 [takeLastWhile]: http://ramdajs.com/0.19.0/docs/#takeLastWhile
 [takeLast]: http://ramdajs.com/0.19.0/docs/#takeLast
