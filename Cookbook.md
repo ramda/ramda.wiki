@@ -22,6 +22,7 @@
 - [Filter an object using keys as well as values](#filter-an-object-using-keys-as-well-as-values)
 - [diffObjs - diffing objects (similar to Guava's Maps.Difference)](#diffobjs---diffing-objects-similar-to-guavas-mapsdifference)
 - [Convert a list of property-lists (with header) into a list of objects](#convert-a-list-of-property-lists-with-header-into-a-list-of-objects)
+- [Map over the value at the end of a path](#map-over-the-value-at-the-end-of-a-path)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
