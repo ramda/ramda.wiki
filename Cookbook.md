@@ -378,3 +378,15 @@ compose(apply(lift(zipObj)), splitAt(1))(tsv); //=>
 //   {"age": 45, "drink": "water", "name": "maggie"}
 // ]
 ```
+
+#### Map over the value at the end of a path
+
+```javascript
+// :: [String] -> (a -> b) -> {k: a} -> {k: b}
+const mapPath = R.curry((path, f, obj) =>
+  R.assocPath(path, f(R.path(path, obj)), obj)
+);
+
+mapPath(['a', 'b', 'c'], R.inc, {a: {b: {c: 3}}}); //=>
+// { a: { b: { c: 4 } } }
+```
