@@ -234,7 +234,7 @@ const renameKeys = R.curry((keysMap, obj) => {
 ```js
 const input = { firstName: 'Elisia', age: 22, type: 'human' }
 
-renameKeys({ firstName 'name', type: 'kind', foo: 'bar' })(input)
+renameKeys({ firstName: 'name', type: 'kind', foo: 'bar' })(input)
 //=> { name: 'Elisia', age: 22, kind: 'human' }
 ```
 
