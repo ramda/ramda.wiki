@@ -23,6 +23,7 @@
 - [diffObjs - diffing objects (similar to Guava's Maps.Difference)](#diffobjs---diffing-objects-similar-to-guavas-mapsdifference)
 - [Convert a list of property-lists (with header) into a list of objects](#convert-a-list-of-property-lists-with-header-into-a-list-of-objects)
 - [Map over the value at the end of a path](#map-over-the-value-at-the-end-of-a-path)
+- [Apply a given function N times](#apply-a-given-function-n-times)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -390,4 +391,18 @@ const mapPath = R.curry((path, f, obj) =>
 
 mapPath(['a', 'b', 'c'], R.inc, {a: {b: {c: 3}}}); //=>
 // { a: { b: { c: 4 } } }
+```
+
+#### Apply a given function N times
+
+```javascript
+// applyN :: (a -> a) -> Number -> (a -> a)
+const applyN = compose(reduceRight(compose, identity), repeat);
+
+applyN(x => x * x, 4)(2); //=> 65536 (2 -> 4 -> 16 -> 256 -> 65536)
+
+const isOdd = n => n % 2 == 1;
+const collatz = n => isOdd(n) ? (3 * n + 1) : (n / 2);
+
+applyN(collatz, 5)(27); //=> 31 (27 -> 82 -> 41 -> 124 -> 62 -> 31)
 ```
