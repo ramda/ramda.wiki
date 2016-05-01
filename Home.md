@@ -5,8 +5,8 @@
 * [Ramda wants to put the function in functional JavaScript](http://www.infoworld.com/t/javascript/ramda-wants-put-the-function-in-functional-javascript-243417)
 * [Functional JavaScript With Ramda](http://www.i-programmer.info/news/167-javascript/7375-functional-javascript-with-ramda.html)
 * [Favoring Curry](http://fr.umio.us/favoring-curry/#header)
-* [Constraint notation in Javascript](http://buzzdecafe.github.io/code/2014/02/14/constraint-notation/)
-* [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited/)
+* [Constraint notation in Javascript](http://buzzdecafe.github.io/code/2014/02/14/constraint-notation)
+* [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited)
 * [The Philosophy of Ramda](http://fr.umio.us/the-philosophy-of-ramda/)
 * [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
 
