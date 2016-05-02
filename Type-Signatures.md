@@ -165,7 +165,7 @@ parameters and receive functions as the return value from other
 functions. We need to represent these as well.
 
 In fact, we've already seen how we represent functions. Every signature
-line documented a particular function. We reuse the techniqe above in
+line documented a particular function. We reuse the technique above in
 the small for the higher-order functions used in our signatures.
 
 
@@ -236,7 +236,7 @@ the first two `Number` parameters, and so get back only the final
 
 The signatures of curried functions always look like this, a sequence of
 Types separated by '`→`'s. Because some of those types might
-themselved be functions, there might be parenthesized substructures
+themselves be functions, there might be parenthesized substructures
 which themselves have arrows. This would be perfectly acceptable:
 
 
@@ -366,7 +366,7 @@ and the type of the values it uses. This could be written `Dictionary k
 v`. This also demonstrates the sort of place where we might use single
 letters that are not the initial ones from the alphabet.
 
-There aren't many of declarations like this in Ramda itself, but we
+There aren't many declarations like this in Ramda itself, but we
 might find ourselves using such things fairly often in custom code. The
 largest usage of these is to support typeclasses, so we should describe
 those.
@@ -539,7 +539,7 @@ common abstraction.
 
 
 
-Ramda Miscellani
+Ramda Miscellany
 ----------------
 
 ### Variadic Functions ###
@@ -702,7 +702,7 @@ want to, and why are functional programmers so enamored of them?
 There are several good reasons. First of all, once we become used to
 them, we can gain a lot of insight about a function from a single line
 of metadata, without the distraction of _names_. Names sound like a good
-idea until you realize the the names chosen by someone else are not the
+idea until you realize the names chosen by someone else are not the
 name you would choose. Above we discussed the functions called
 "`maximum`" and "`makeObj`". Is it helpful or confusing to know that in
 Ramda, the equivalent functions are called "`max`" and "`fromPairs`"?
