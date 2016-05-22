@@ -15,3 +15,4 @@ What Ramda's functions are also known as in other languages and libraries:
 | [`merge`](https://ramdajs.com/docs/#merge)             | `extend`, `assign`, `mixin`          |
 | [`tail`](https://ramdajs.com/docs/#tail)               | `rest`, `cdr`                        |
 | [`zipObj`](https://ramdajs.com/docs/#zipObj)           | `object`, `zipObject`                |
+| [`zipWith`](https://ramdajs.com/docs/#zipWith)         | `mapcar`                             |
