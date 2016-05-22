@@ -4,6 +4,7 @@ What Ramda's functions are also known as in other languages and libraries:
 
 | Ramda                                                  | Sometimes known as                   |
 | ------------------------------------------------------ | ------------------------------------ |
+| [`adjust`](https://ramdajs.com/docs/#adjust)           | `MapAt`                              |
 | [`all`](https://ramdajs.com/docs/#all)                 | `every`                              |
 | [`always`](https://ramdajs.com/docs/#always)           | `const`, `constant`                  |
 | [`any`](https://ramdajs.com/docs/#any)                 | `some`                               |
