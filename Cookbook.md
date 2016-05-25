@@ -409,10 +409,10 @@ applyN(collatz, 5)(27); //=> 31 (27 -> 82 -> 41 -> 124 -> 62 -> 31)
 
 #### Sort a List by a given unary predicate
 ```javascript
+// will put all true evaluations of the predicate first
+// is as "stable" as sortBy
 // the predicate here is free to instead just return a truthy value
-const sortByPredicate = curry((pred, list) => sortBy(a => {
-  return Boolean(pred(a)) ? 1 : 2;
-}, list))
+const sortByPredicate = curry((pred, list) => sortBy(a => Boolean(pred(a)) ? 1 : 2, list))
 
 const data = [
   {boolProp: true}, 
@@ -425,4 +425,6 @@ const data = [
 
 const sortByBoolProp = sortByPredicate(obj => obj.boolProp === true)
 sortByBoolProp(data)
+
+// [{"boolProp": true}, {"boolProp": true}, {"a": 1, "boolProp": true}, {"boolProp": false}, {}, {}]
 ```
