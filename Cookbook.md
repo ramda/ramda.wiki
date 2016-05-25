@@ -406,3 +406,23 @@ const collatz = n => isOdd(n) ? (3 * n + 1) : (n / 2);
 
 applyN(collatz, 5)(27); //=> 31 (27 -> 82 -> 41 -> 124 -> 62 -> 31)
 ```
+
+#### Sort a List by a given unary predicate
+```javascript
+// the predicate here is free to instead just return a truthy value
+const sortByPredicate = curry((pred, list) => sortBy(a => {
+  return Boolean(pred(a)) ? 1 : 2;
+}, list))
+
+const data = [
+  {boolProp: true}, 
+  {boolProp: false}, 
+  {}, 
+  {boolProp: true}, 
+  {}, 
+  {boolProp: true, a: 1}
+]
+
+const sortByBoolProp = sortByPredicate(obj => obj.boolProp === true)
+sortByBoolProp(data)
+```
