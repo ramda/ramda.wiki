@@ -10,6 +10,7 @@
 * [The Philosophy of Ramda](http://fr.umio.us/the-philosophy-of-ramda/)
 * [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
 * [Refactoring Towards Functional Programming in JavaScript](http://rebootjeff.github.io/blog/2015/06/14/refactoring-towards-functional-programming-in-javascript/)
+* [Hands-on Functional Programming with Ramda.js](https://www.sitepoint.com/functional-programming-with-ramda/)
 
 ### Related projects
 
