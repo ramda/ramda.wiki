@@ -306,7 +306,7 @@ This is how we could describe it:
 
 
 ```js
-// map: (a -> b) -> [a] -> [b]
+// map :: (a -> b) -> [a] -> [b]
 ```
 
 Instead of the concrete types, we use generic placeholders, single
@@ -346,10 +346,10 @@ discuss a `Box` we always need to specify a `Box` of something.
 
 
 ```js
-// makeBox : Number -> Number -> Number -> [a] -> Box a
+// makeBox :: Number -> Number -> Number -> [a] -> Box a
 const makeBox = curry((height, width, depth, items) => /* ... */);
 
-// addItem : a -> Box a -> Box a
+// addItem :: a -> Box a -> Box a
 const addItem = curry((item, box) => /* ... */);
 ```
 
