@@ -79,8 +79,8 @@ console.log(disco([ 'foo', 'bar', 'xyz' ]));
 #### Derivative of `R.props` for deep fields
 
 ```js
-var dotPath = R.useWith(R.path, R.split('.'));
-var propsDotPath = R.useWith(R.ap, R.map(dotPath), R.of);
+var dotPath = R.useWith(R.path, [R.split('.')]);
+var propsDotPath = R.useWith(R.ap, [R.map(dotPath), R.of]);
 var obj = {
   a: { b: { c: 1 } },
   x: 2
