@@ -3,3 +3,4 @@
   - David Chambers (gh: [@davidchambers](https://github.com/davidchambers), npm: [@davidchambers](https://www.npmjs.com/~davidchambers), tw: [@davidchambers](https://twitter.com/davidchambers))
   - Asaf Romano (gh: [@asaf-romano](https://github.com/asaf-romano), npm: [@aromano](https://www.npmjs.com/~aromano), tw: [@RomanoAsaf](https://twitter.com/RomanoAsaf))
   - Raine Virta (gh: [@raine](https://github.com/raine), npm: [@rane](https://www.npmjs.com/~rane), tw: [@rane](https://twitter.com/rane))
+  - Scott Christopher (gh: [@scott-christopher](https://github.com/scott-christopher), npm: [@scott-christopher](https://www.npmjs.com/~scott-christopher), tw: [@_schristo](https://twitter.com/_schristo))
