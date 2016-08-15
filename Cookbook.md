@@ -24,6 +24,8 @@
 - [Convert a list of property-lists (with header) into a list of objects](#convert-a-list-of-property-lists-with-header-into-a-list-of-objects)
 - [Map over the value at the end of a path](#map-over-the-value-at-the-end-of-a-path)
 - [Apply a given function N times](#apply-a-given-function-n-times)
+- [Sort a List by a given unary predicate](#sort-a-list-by-a-given-unary-predicate)
+- [Flatten a nested object into dot-separated key / value pairs](#flatten-a-nested-object-into-dot-separated-key--value-pairs)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
