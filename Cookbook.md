@@ -428,3 +428,22 @@ sortByBoolProp(data)
 
 // [{"boolProp": true}, {"boolProp": true}, {"a": 1, "boolProp": true}, {"boolProp": false}, {}, {}]
 ```
+
+#### Flatten a nested object into dot-separated key / value pairs
+```javascript
+const flattenObj = obj => {
+  const go = obj_ => chain(([k, v]) => {
+    if (typeof v == 'object') {
+      return map(([k_, v_]) => [`${k}.${k_}`, v_], go(v))
+    } else {
+      return [[k, v]]
+    }
+  }, toPairs(obj_))
+
+  return fromPairs(go(obj))
+}
+
+flattenObj({a:1, b:{c:3}, d:{e:{f:6}, g:[{h:8, i:9}, 0]}})
+
+//=> {"a": 1, "b.c": 3, "d.e.f": 6, "d.g.0.h": 8, "d.g.0.i": 9, "d.g.1": 0}
+```
