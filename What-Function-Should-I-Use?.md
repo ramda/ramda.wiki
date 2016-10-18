@@ -11,7 +11,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to select values from the start based on custom logic | [takeWhile]
 | | I want to select values from the end | [takeLast]
 | | I want to select values from the end based on custom logic | [takeLastWhile]
-| | I want to remove the first value | [init]
+| | I want to remove the last value | [init]
 | | I want to remove specific values | [without]
 | | I want to remove values based on custom logic | [reject]
 | | I want to remove all duplicates | [uniq]
