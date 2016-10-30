@@ -458,3 +458,13 @@ sortByProps(["a","b","c"], [{a:1,b:2,c:3}, {a:10,b:10,c:10}, {a:10,b:6,c:0}, {a:
 
 //=> [{a:100}, {a:10,b:10,c:10}, {a:10,b:6,c:0}, {a:1,b:2,c:3}, {a:1, b:2, c:1}]
 ```
+
+#### Remove a subset of keys from an object whose associated values satisfy a given predicate
+```javascript
+const omitWhen = curry((fn, ks, obj) =>
+  merge(omit(ks, obj), reject(fn, pick(ks, obj))));
+
+omitWhen(equals(2), ['a', 'c'], { a: 1, b: 1, c: 2, d: 2 });
+
+//=> { a: 1, b: 1, d: 2 }
+```
