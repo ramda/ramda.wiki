@@ -26,7 +26,8 @@
 - [Apply a given function N times](#apply-a-given-function-n-times)
 - [Sort a List by a given unary predicate](#sort-a-list-by-a-given-unary-predicate)
 - [Flatten a nested object into dot-separated key / value pairs](#flatten-a-nested-object-into-dot-separated-key--value-pairs)
-- [Sort a List by array of props](#sort-a-list-by-array-of-props-if-first-prop-equivalent-sort-by-second-etc)
+- [Sort a List by array of props (if first prop equivalent, sort by second, etc.)](#sort-a-list-by-array-of-props-if-first-prop-equivalent-sort-by-second-etc)
+- [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
