@@ -316,13 +316,13 @@ rangeStep(3, -2, -3); // [3, 1, -1, -3]
 #### Filter an object using keys as well as values
 ```javascript
 const filterWithKeys = (pred, obj) => R.pipe(
-  R.toPairs, 
-  R.filter(R.apply(pred)), 
+  R.toPairs,
+  R.filter(R.apply(pred)),
   R.fromPairs
 )(obj);
 
 filterWithKeys(
-  (key, val) => key.length === val, 
+  (key, val) => key.length === val,
   {red: 3, blue: 5, green: 5, yellow: 2}
 ); //=> {red: 3, green: 5}
 ```
@@ -370,8 +370,8 @@ diffObjs({a: 1, c: 5, d: 4 }, {a: 1, b: 2, d: 7});
 #### Convert a list of property-lists (with header) into a list of objects
 ```javascript
 const tsv = [
-  ['name',  'age', 'drink'], 
-  ['john',   23,   'wine'], 
+  ['name',  'age', 'drink'],
+  ['john',   23,   'wine'],
   ['maggie', 45,   'water']
 ];
 compose(apply(lift(zipObj)), splitAt(1))(tsv); //=>
@@ -415,11 +415,11 @@ applyN(collatz, 5)(27); //=> 31 (27 -> 82 -> 41 -> 124 -> 62 -> 31)
 const sortByPredicate = curry((pred, list) => sortBy(a => Boolean(pred(a)) ? 1 : 2, list))
 
 const data = [
-  {boolProp: true}, 
-  {boolProp: false}, 
-  {}, 
-  {boolProp: true}, 
-  {}, 
+  {boolProp: true},
+  {boolProp: false},
+  {},
+  {boolProp: true},
+  {},
   {boolProp: true, a: 1}
 ]
 
