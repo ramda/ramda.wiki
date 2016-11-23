@@ -23,6 +23,7 @@
 * [ramda-repl](https://github.com/hemanth/ramda-repl) - Node REPL's context extended with Ramda.
 * [Sanctuary](https://github.com/plaid/sanctuary) - :see_no_evil: Refuge from unsafe JavaScript
 * [rcb](https://github.com/enten/rcb) - Ramda Cookbook implementation
+* [RamdaScript](https://github.com/yosbelms/ramdascript) - JavaScript in the Ramda way
 
 ### Tools
 
