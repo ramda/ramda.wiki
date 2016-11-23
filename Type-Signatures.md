@@ -615,7 +615,7 @@ And, as always, these can be used as the _results_ of a function call
 instead:
 
 ```js
-// makeObj :: [k,v]] -> {k: v}
+// makeObj :: [[k,v]] -> {k: v}
 const makeObj = reduce((obj, pair) => assoc(pair[0], pair[1], obj), {});
 makeObj([['x', 10], ['y', 20]]); //=> {"x": 10, "y": 20}
 makeObj([['a', true], ['b', true], ['c', false]]);
