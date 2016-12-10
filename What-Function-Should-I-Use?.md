@@ -49,7 +49,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to know how many values it contains | [length]
 | | I want a specific range of integer values | [range]
 | | I want to split at a specific index | [splitAt]
-| | I want to split based on custom logic | [splitBy]
+| | I want to split based on custom logic | [splitWhen]
 | | I want to split into chunks of a specific length |  [splitEvery]
 | | I want to reverse | [reverse]
 | | I want to sort | [sort]
