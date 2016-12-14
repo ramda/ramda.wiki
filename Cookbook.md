@@ -469,3 +469,63 @@ omitWhen(equals(2), ['a', 'c'], { a: 1, b: 1, c: 2, d: 2 });
 
 //=> { a: 1, b: 1, d: 2 }
 ```
+
+#### Group by multiple
+```javascript
+const groupByMultiple = R.curry((fields, data) => {
+  if (fields.length === 1) return R.groupBy(fields[0], data);
+  let groupBy = R.groupBy(R.last(fields));
+  R.times(() => {
+    groupBy = R.mapObjIndexed(groupBy)
+  }, fields.length - 1);
+
+  return groupBy(groupByMultiple(R.init(fields), data))
+});
+const data = [
+  {
+    a: 1,
+    b: 1,
+    c: 1
+  },
+  {
+    a: 1,
+    b: 2,
+    c: 2
+  },
+  {
+    a: 1,
+    b: 2,
+    c: 1
+  },
+  {
+    a: 2,
+    b: 1,
+    c: 1
+  },
+  {
+    a: 2,
+    b: 2,
+    c: 2
+  },
+  {
+    a: 2,
+    b: 1,
+    c: 2
+  },
+  {
+    a: 2,
+    b: 2,
+    c: 2
+  },
+  {
+    a: 1,
+    b: 2,
+    c: 2
+  },
+]
+
+groupByMultiple([R.prop('a'), R.prop('b'), R.prop('c')], data)
+//=> {"1": {"1": {"1": [{"a": 1, "b": 1, "c": 1}]}, "2": {"1": [{"a": 1, "b": 2, "c": 1}], "2": [{"a": 1, "b": 2, "c": 2}, {"a": 1, "b": 2, "c": 2}]}}, "2": {"1": {"1": [{"a": 2, "b": 1, "c": 1}], "2": [{"a": 2, "b": 1, "c": 2}]}, "2": {"2": [{"a": 2, "b": 2, "c": 2}, {"a": 2, "b": 2, "c": 2}]}}}
+```
+
+This allows to group a list of like objects by multiple keys.
