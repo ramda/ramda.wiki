@@ -28,6 +28,7 @@
 - [Flatten a nested object into dot-separated key / value pairs](#flatten-a-nested-object-into-dot-separated-key--value-pairs)
 - [Sort a List by array of props (if first prop equivalent, sort by second, etc.)](#sort-a-list-by-array-of-props-if-first-prop-equivalent-sort-by-second-etc)
 - [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
+- [Linear Scaling of array](#linear-scaling-of-array)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -529,3 +530,20 @@ groupByMultiple([R.prop('a'), R.prop('b'), R.prop('c')], data)
 ```
 
 This allows to group a list of like objects by multiple keys.
+
+#### Linear Scaling of array
+
+To scale an array linearly from one range to another
+
+``` javascript
+const linearScale = (domainMin,domainMax) =>
+                      (rangeMin,rangeMax) =>
+                        (n) => 
+                          rangeMin + (n - domainMin) * (rangeMax - rangeMin) / (domainMax - domainMin)
+
+const initialScaleData = [0, 1000, 3000, 2000, 5000, 4000, 7000, 6000, 9000, 8000, 10000];
+let linearScale = linearScale([0,1000]);
+let converter = linearScale([0,100]);
+
+console.log(R.map(converter(n),initialScaleData))
+```
