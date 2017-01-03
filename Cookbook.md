@@ -29,6 +29,7 @@
 - [Sort a List by array of props (if first prop equivalent, sort by second, etc.)](#sort-a-list-by-array-of-props-if-first-prop-equivalent-sort-by-second-etc)
 - [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
 - [Linear Scaling of array](#linear-scaling-of-array)
+- [Use a spec to get some parts of a data structure](#use-a-spec-to-get-some-parts-of-a-data-structure)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -547,3 +548,78 @@ let converter = linearScale([0,100]);
 
 console.log(R.map(converter(n),initialScaleData))
 ```
+
+#### Use a spec to get some parts of a data structure
+
+``` javascript
+// Retrieves values from a data structure according to a given spec which are
+// then returned within an object keyed according to strings in the spec.
+var inspect = R.curry(function _inspect(spec, obj) {
+  var props = {}
+  function inspectProps(spec, obj) {
+    R.forEachObjIndexed(function _inspectProp(value, key) {
+      var objValue = obj[key]
+      if (typeof value === "string" && typeof objValue !== "undefined") {
+        props[value] = objValue
+      } else if (typeof objValue === "object") {
+        inspectProps(value, objValue)
+      }
+    }, spec)
+  }
+  inspectProps(spec, obj)
+  return props
+})
+
+// Example usage:
+
+var spec = {
+  person: {
+    favoritePhotos: [
+      [
+        { imageUrl: "url1" },
+        "favorite2",
+      ],
+      null,
+      {
+        locationCoordinates: [
+          null,
+          "location2",
+        ],
+      },
+    ]
+  }
+}
+
+var legacyData = {
+  person: {
+    favoritePhotos: [
+      [
+        { imageUrl: "httpblahbiddyblah1", note: "1st favorite" },
+        { imageUrl: "httpblahbiddyblah2", public: false },
+      ],
+      { obsoleteDataBlob: "--<-<<+[+[<+>--->->->-<<<]>]<<--.<++++++.<<-..<<.<+.>>.>>.<<<.+++.>>.>>-.<<<+." },
+      {
+        locationCoordinates: [
+          [123, 456],
+          [234, 567],
+        ],
+      },
+    ],
+  },
+}
+
+var inspector = inspect(spec)
+
+console.log(inspector(legacyData))
+// Output will be:
+// {
+//   url1: "httpblahbiddyblah1",
+//   favorite2: {
+//     imageUrl: "httpblahbiddyblah2",
+//     public: false
+//   },
+//   location2: [234, 567]
+// }
+```
+
+Discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
