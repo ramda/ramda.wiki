@@ -554,15 +554,15 @@ console.log(R.map(converter(n),initialScaleData))
 ``` javascript
 // Retrieves values from a data structure according to a given spec which are
 // then returned within an object keyed according to strings in the spec.
-var inspect = R.curry(function _inspect(spec, obj) {
-  var props = {}
+const inspect = curry((spec, obj) => {
+  const props = {}
   function inspectProps(spec, obj) {
-    R.forEachObjIndexed(function _inspectProp(value, key) {
-      var objValue = obj[key]
-      if (typeof value === "string" && typeof objValue !== "undefined") {
-        props[value] = objValue
+    forEachObjIndexed((v, k) => {
+      const objValue = obj[k]
+      if (typeof v === "string") {
+        props[v] = objValue
       } else if (typeof objValue === "object") {
-        inspectProps(value, objValue)
+        inspectProps(v, objValue)
       }
     }, spec)
   }
@@ -622,4 +622,6 @@ console.log(inspector(legacyData))
 // }
 ```
 
-Discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
+Original discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
+
+MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/4148
