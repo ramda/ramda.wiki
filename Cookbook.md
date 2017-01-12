@@ -554,10 +554,10 @@ console.log(R.map(converter(n),initialScaleData))
 ``` javascript
 // Retrieves values from a data structure according to a given spec which are
 // then returned within an object keyed according to strings in the spec.
-const inspect = curry((spec, obj) => {
+const inspect = R.curry((spec, obj) => {
   const props = {}
   function inspectProps(spec, obj) {
-    forEachObjIndexed((v, k) => {
+    R.forEachObjIndexed((v, k) => {
       const objValue = obj[k]
       if (typeof v === "string") {
         props[v] = objValue
