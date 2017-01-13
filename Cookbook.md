@@ -30,6 +30,7 @@
 - [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
 - [Linear Scaling of array](#linear-scaling-of-array)
 - [`inspect`: Use a spec to get some parts of a data structure](#inspect-use-a-spec-to-get-some-parts-of-a-data-structure)
+- [`whereAll`: Sort of like a recursive version of Ramda's where](#whereall-sort-of-like-a-recursive-version-of-ramdas-where)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -571,61 +572,60 @@ const inspect = R.curry((spec, obj) => {
   inspectProps(spec, obj)
   return props
 })
-
-// Example usage:
-
-var spec = {
-  person: {
-    favoritePhotos: [
-      [
-        { imageUrl: "url1" },
-        "favorite2",
-      ],
-      null,
-      {
-        locationCoordinates: [
-          null,
-          "location2",
-        ],
-      },
-    ]
-  }
-}
-
-var legacyData = {
-  person: {
-    favoritePhotos: [
-      [
-        { imageUrl: "httpblahbiddyblah1", note: "1st favorite" },
-        { imageUrl: "httpblahbiddyblah2", public: false },
-      ],
-      { obsoleteDataBlob: "--<-<<+[+[<+>--->->->-<<<]>]<<--.<++++++.<<-..<<.<+.>>.>>.<<<.+++.>>.>>-.<<<+." },
-      {
-        locationCoordinates: [
-          [123, 456],
-          [234, 567],
-        ],
-      },
-    ],
-  },
-}
-
-var inspector = inspect(spec)
-
-console.log(inspector(legacyData))
-// Output will be:
-// {
-//   url1: "httpblahbiddyblah1",
-//   favorite2: {
-//     imageUrl: "httpblahbiddyblah2",
-//     public: false
-//   },
-//   location2: [234, 567]
-// }
 ```
 
 Original discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
 
-CodePen demo: http://codepen.io/icylace/pen/RKRbxy?editors=1010
+CodePen demo: https://codepen.io/icylace/pen/RKRbxy?editors=1010
 
-MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/4148
+MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/4149
+
+---
+
+#### `whereAll`: Sort of like a recursive version of Ramda's `where`
+
+```javascript
+//
+// `whereAll`: Sort of like a recursive version of Ramda's `where`.
+//
+// `whereAll` works like `R.where` with the following differences:
+//     1. `whereAll` can take specs containing a nested structure.
+//     2. `whereAll` specs can use shorthands for property detection:
+//         `true` - check if the property is present in the test object.
+//         `false` - check if the property is absent in the test object.
+//         `null` - skip the existence check for the property.
+//     3. `whereAll` specs can be shorter than similar `R.where` specs.
+//     4. `whereAll` is much slower than `R.where` in most scenarios.
+//
+// When you need to do existence checks on nested structures and speed
+// is not the bottleneck, `whereAll` is a nice alternative to `R.where`.
+//
+const whereAll = R.curry((spec, obj) => {
+  if (typeof obj === "undefined") {
+    if (spec === null || typeof spec === "boolean") {
+      return !spec
+    }
+    return false
+  } else if (spec === false) {
+    return false
+  }
+  let output = true
+  R.forEachObjIndexed((v, k) => {
+    if (v === null || typeof v === "boolean" || R.keys(v).length) {
+      if (!whereAll(v, obj[k])) {
+        output = false
+      }
+    } else if (!v(obj[k])) {
+      output = false
+    }
+  }, spec)
+  return output
+})
+```
+
+CodePen demo: https://codepen.io/icylace/pen/YNzJOq?editors=1010
+
+MeasureThat.net benchmarks:
+- https://www.measurethat.net/Benchmarks/ShowResult/4127
+- https://www.measurethat.net/Benchmarks/ShowResult/4128
+- https://www.measurethat.net/Benchmarks/ShowResult/4133
