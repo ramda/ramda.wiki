@@ -549,6 +549,8 @@ let converter = linearScale([0,100]);
 console.log(R.map(converter(n),initialScaleData))
 ```
 
+---
+
 #### `inspect`: Use a spec to get some parts of a data structure
 
 ``` javascript
