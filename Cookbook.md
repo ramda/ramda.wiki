@@ -597,7 +597,7 @@ MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/41
 //     3. `whereAll` specs can be shorter than similar `R.where` specs.
 //     4. `whereAll` is much slower than `R.where` in most scenarios.
 //
-// When you need to do existence checks on nested structures and speed
+// When you need to do existence checks on nested structures and processor speed
 // is not the bottleneck, `whereAll` is a nice alternative to `R.where`.
 //
 const whereAll = R.curry((spec, obj) => {
