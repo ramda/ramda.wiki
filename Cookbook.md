@@ -30,7 +30,7 @@
 - [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
 - [Linear Scaling of array](#linear-scaling-of-array)
 - [`inspect`: Use a spec to get some parts of a data structure](#inspect-use-a-spec-to-get-some-parts-of-a-data-structure)
-- [`whereAll`: Sort of like a recursive version of Ramda's where](#whereall-sort-of-like-a-recursive-version-of-ramdas-where)
+- [`whereAll`: Sort of like a recursive version of Ramda's `where`](#whereall-sort-of-like-a-recursive-version-of-ramdas-where)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
