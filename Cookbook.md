@@ -572,6 +572,44 @@ const inspect = R.curry((spec, obj) => {
   inspectProps(spec, obj)
   return props
 })
+
+// -----------------------------------------------------------------------------
+
+var spec = {
+  person: {
+    favoritePhotos: [
+      [{ imageUrl: "url1" }, "favorite2"],
+      null,
+      { locationCoordinates: [null, "location2"] },
+    ]
+  }
+}
+
+var legacyData = {
+  person: {
+    favoritePhotos: [
+      [
+        { imageUrl: "httpblahbiddyblah1", note: "1st favorite" },
+        { imageUrl: "httpblahbiddyblah2", public: false },
+      ],
+      { obsoleteDataBlob: "AGb-A#A#+A+%A#DF-AC#" },
+      { locationCoordinates: [[123, 456], [234, 567]] },
+    ],
+  },
+}
+
+var inspector = inspect(spec)
+
+console.log(inspector(legacyData))
+// Output will be:
+// {
+//   "url1": "httpblahbiddyblah1",
+//   "favorite2": {
+//     "imageUrl": "httpblahbiddyblah2",
+//     "public": false
+//   },
+//   "location2": [234, 567]
+// }
 ```
 
 Original discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
