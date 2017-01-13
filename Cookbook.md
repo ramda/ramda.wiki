@@ -29,7 +29,7 @@
 - [Sort a List by array of props (if first prop equivalent, sort by second, etc.)](#sort-a-list-by-array-of-props-if-first-prop-equivalent-sort-by-second-etc)
 - [Remove a subset of keys from an object whose associated values satisfy a given predicate](#remove-a-subset-of-keys-from-an-object-whose-associated-values-satisfy-a-given-predicate)
 - [Linear Scaling of array](#linear-scaling-of-array)
-- [Use a spec to get some parts of a data structure](#use-a-spec-to-get-some-parts-of-a-data-structure)
+- [`inspect`: Use a spec to get some parts of a data structure](#inspect-use-a-spec-to-get-some-parts-of-a-data-structure)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -549,7 +549,7 @@ let converter = linearScale([0,100]);
 console.log(R.map(converter(n),initialScaleData))
 ```
 
-#### Use a spec to get some parts of a data structure
+#### `inspect`: Use a spec to get some parts of a data structure
 
 ``` javascript
 // Retrieves values from a data structure according to a given spec which are
