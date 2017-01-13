@@ -624,4 +624,6 @@ console.log(inspector(legacyData))
 
 Original discussion: [#2038](https://github.com/ramda/ramda/issues/2038)
 
+CodePen demo: http://codepen.io/icylace/pen/RKRbxy?editors=1010
+
 MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/4148
