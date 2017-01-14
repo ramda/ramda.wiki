@@ -31,6 +31,7 @@
 - [Linear Scaling of array](#linear-scaling-of-array)
 - [`inspect`: Use a spec to get some parts of a data structure](#inspect-use-a-spec-to-get-some-parts-of-a-data-structure)
 - [`whereAll`: Sort of like a recursive version of Ramda's `where`](#whereall-sort-of-like-a-recursive-version-of-ramdas-where)
+- [`zipLongest`: Zip lists to the longest list's length](#ziplongest-zip-lists-to-the-longest-lists-length)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -698,8 +699,8 @@ var detect1 = R.where({
     ]),
   }),
 })
-console.log(detect1(data1))    // true
-console.log(detect1(data2))    // false
+console.log(detect1(data1))    //=> true
+console.log(detect1(data2))    //=> false
 
 // Using `whereAll`
 var detect2 = whereAll({
@@ -712,8 +713,8 @@ var detect2 = whereAll({
     ],
   },
 })
-console.log(detect2(data1))    // true
-console.log(detect2(data2))    // false
+console.log(detect2(data1))    //=> true
+console.log(detect2(data2))    //=> false
 
 // Using `whereAll` (alternate)
 var detect3 = whereAll({
@@ -726,8 +727,8 @@ var detect3 = whereAll({
     ],
   },
 })
-console.log(detect3(data1))    // true
-console.log(detect3(data2))    // false
+console.log(detect3(data1))    //=> true
+console.log(detect3(data2))    //=> false
 ```
 
 CodePen demo: https://codepen.io/icylace/pen/YNzJOq?editors=1010
@@ -736,3 +737,43 @@ MeasureThat.net benchmarks:
 - https://www.measurethat.net/Benchmarks/ShowResult/4127
 - https://www.measurethat.net/Benchmarks/ShowResult/4128
 - https://www.measurethat.net/Benchmarks/ShowResult/4133
+
+---
+
+#### `zipLongest`: Zip lists to the longest list's length
+
+```javascript
+//
+// Zips all items from two lists using `undefined` for any missing items.
+//
+function zipLongest(xs, ys) {
+  let l1 = xs
+  let l2 = ys
+  if (xs.length < ys.length) {
+    l1 = R.concat(xs, R.repeat(undefined, ys.length - xs.length))
+  } else if (ys.length < xs.length) {
+    l2 = R.concat(ys, R.repeat(undefined, xs.length - ys.length))
+  }
+  return R.zip(l1, l2)
+}
+
+// -----------------------------------------------------------------------------
+
+const xs = [1, 2, 3]
+const ys = [1, 2, 3, 4, 5]
+const zs = ["a", "b"]
+
+// Using `R.zip`
+console.log("R.zip(xs, ys):", R.zip(xs, ys))
+//=> [[1, 1], [2, 2], [3, 3]]
+console.log("R.zip(ys, zs):", R.zip(ys, zs))
+//=> [[1, "a"], [2, "b"]]
+
+// Using `zipLongest`
+console.log("zipLongest(xs, ys):", zipLongest(xs, ys))
+//=> [[1, 1], [2, 2], [3, 3], [undefined, 4], [undefined, 5]]
+console.log("zipLongest(ys, zs):", zipLongest(ys, zs))
+//=> [[1, "a"], [2, "b"], [3, undefined], [4, undefined], [5, undefined]]
+```
+
+CodePen demo: https://codepen.io/icylace/pen/RKbaLp?editors=1012
