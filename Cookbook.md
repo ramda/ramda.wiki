@@ -555,8 +555,10 @@ console.log(R.map(converter(n),initialScaleData))
 #### `inspect`: Use a spec to get some parts of a data structure
 
 ``` javascript
-// Retrieves values from a data structure according to a given spec which are
-// then returned within an object keyed according to strings in the spec.
+//
+// Retrieves values from a data structure according to a given spec which
+// are then returned in an object keyed according to strings in the spec.
+//
 const inspect = R.curry((spec, obj) => {
   const props = {}
   function inspectProps(spec, obj) {
@@ -624,9 +626,7 @@ MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/41
 
 ```javascript
 //
-// `whereAll`: Sort of like a recursive version of Ramda's `where`.
-//
-// `whereAll` works like `R.where` with the following differences:
+// An alternative to Ramda's `where` that has the following differences:
 //     1. `whereAll` can take specs containing a nested structure.
 //     2. `whereAll` specs can use shorthands for property detection:
 //         `true` - check if the property is present in the test object.
@@ -659,6 +659,75 @@ const whereAll = R.curry((spec, obj) => {
   }, spec)
   return output
 })
+
+// -----------------------------------------------------------------------------
+
+var data1 = {
+  a: {
+    h: [
+      { i: 5 },
+      [
+        { j: 6, k: 7 },
+        { j: 8, k: "nine" },
+      ],
+      10,
+      { l: { m: { n: false } } },
+    ],
+  },
+}
+
+var data2 = {
+  a: {
+    h: [
+      { i: 5 },
+      [
+        { j: 8, k: "nine" },
+      ],
+    ],
+  },
+}
+
+// Using `R.where`
+var detect1 = R.where({
+  a: R.where({
+    h: R.where([
+      R.always(true),
+      Array.isArray,
+      R.complement(R.identical(undefined)),
+      R.where({ l: R.where({ m: R.where({ n: R.complement(R.identical(undefined)) }) }) }),
+    ]),
+  }),
+})
+console.log(detect1(data1))    // true
+console.log(detect1(data2))    // false
+
+// Using `whereAll`
+var detect2 = whereAll({
+  a: {
+    h: [
+      R.always(true),
+      Array.isArray,
+      R.complement(R.identical(undefined)),
+      { l: { m: { n: R.complement(R.identical(undefined)) } } },
+    ],
+  },
+})
+console.log(detect2(data1))    // true
+console.log(detect2(data2))    // false
+
+// Using `whereAll` (alternate)
+var detect3 = whereAll({
+  a: {
+    h: [
+      null,
+      Array.isArray,
+      true,
+      { l: { m: { n: true } } },
+    ],
+  },
+})
+console.log(detect3(data1))    // true
+console.log(detect3(data2))    // false
 ```
 
 CodePen demo: https://codepen.io/icylace/pen/YNzJOq?editors=1010
