@@ -229,11 +229,12 @@ mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
  *
  * @sig {a: b} -> {a: *} -> {b: *}
  */
-const renameKeys = R.curry((keysMap, obj) =>
-  R.reduce((acc, key) =>
-    R.set(R.lensProp(keysMap[key] || key), obj[key], acc),
-  {}, R.keys(obj))
-);
+const renameKeys = R.curry((keysMap, obj) => {
+  return R.reduce((acc, key) => {
+    acc[keysMap[key] || key] = obj[key];
+    return acc;
+  }, {}, R.keys(obj));
+});
 ```
 
 ```js
