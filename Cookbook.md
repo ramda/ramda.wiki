@@ -37,6 +37,7 @@
 - [`quantile`: Make an object from an array using a mapper function](#make-an-object-from-an-array-using-a-mapper-function)
 - [`lookup`: Look up the property corresponding to a string in a lookup object](#look-up-the-property-corresponding-to-a-string-in-a-lookup-object)
 - [`unpivot`: Unpivot a table](#unpivot-a-table)
+- [`unpivotRest`: Unpivot any other columns in a table](#unpivot-any-other-columns-in-a-table)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -836,3 +837,18 @@ const unpivot = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pip
 // [{ attribute: attribute1, value: 1, key: key1 },
 //  { attribute: attribute3, value: 3, key: key1 }]
 ```
+
+### Unpivot any other columns in a table
+```js
+const unpivotRest = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pipe(
+  R.omit(cols),
+  R.filter(R.complement(R.isNil)),
+  R.mapObjIndexed((v, k) => Object.assign({ [attrCol]: k, [valCol]: v }, R.pick(cols, row))),
+  R.values,
+)(row), table))
+// usage: unpivotRest([ "key" ], "attribute", "value", [{ key: "key1", attribute1: 1, attribute2: null, attribute3: 3 }])
+// result:
+// [{ attribute: attribute1, value: 1, key: key1 },
+//  { attribute: attribute3, value: 3, key: key1 }]
+```
+
