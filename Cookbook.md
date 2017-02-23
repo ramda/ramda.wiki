@@ -822,3 +822,17 @@ const lookup = R.flip(R.prop);
 // cache('a')
 // -> 1
 ```
+
+### Unpivot a table
+```js
+const unpivot = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pipe(
+  R.pick(cols),
+  R.filter(R.complement(R.isNil)),
+  R.mapObjIndexed((v, k) => Object.assign({ [attrCol]: k, [valCol]: v }, R.omit(cols, row))),
+  R.values,
+)(row), table))
+// usage: unpivot([ "attribute1", "attribute2", "attribute3" ], "attribute", "value", [{ key: "key1", attribute1: 1, attribute2: null, attribute3: 3 }])
+// result:
+// [{ attribute: attribute1, value: 1, key: key1 },
+//  { attribute: attribute3, value: 3, key: key1 }]
+```
