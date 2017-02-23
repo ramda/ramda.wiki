@@ -32,6 +32,9 @@
 - [`inspect`: Use a spec to get some parts of a data structure](#inspect-use-a-spec-to-get-some-parts-of-a-data-structure)
 - [`whereAll`: Sort of like a recursive version of Ramda's `where`](#whereall-sort-of-like-a-recursive-version-of-ramdas-where)
 - [`zipLongest`: Zip lists to the longest list's length](#ziplongest-zip-lists-to-the-longest-lists-length)
+- [`separate`: Separate a list into n parts](#separate-a-list-into-n-parts)
+- [`quantile`: Make an object from an array using a mapper function](#make-an-object-from-an-array-using-a-mapper-function)
+- [`lookup`: Look up the property corresponding to a string in a lookup object](#look-up-the-property-corresponding-to-a-string-in-a-lookup-object)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -777,27 +780,27 @@ CodePen demo: https://codepen.io/icylace/pen/RKbaLp?editors=1012
 
 #### Separate a list into n parts
 ```js
-function separate(n, list) {
+const separate = R.curry(function(n, list) {
   var len = list.length;
   var idxs = R.range(0, len);
   var f = (_v, idx) => Math.floor(idx * n / len);
   return R.values(R.addIndex(R.groupBy)(f, list));
-}
+});
 // usage: separate(2, ['a','b','c','d','e'])
 // -> [['a','b','c'],['d','e']]
 ```
 
 #### Divide a list into n quantiles based on a comparator
 ```js
-function quantile /*<T>*/(comparator /*: (v: T) => Ordinal*/, n /*: number*/, coll /*: T[] */) /*: T[][]*/ {
+const quantile = R.curry(function/*<T>*/(comparator /*: (v: T) => Ordinal*/, n /*: number*/, coll /*: T[] */) /*: T[][]*/ {
   let sorted = R.sortBy(comparator, coll);
   return separate(n, sorted);
-}
+});
 // usage: quantile(R.prop('v'), 3, [{v:1},{v:2},{v:3},{v:7},{v:4},{v:2},{v:4},{v:1}])
 // -> [ [{v:1},{v:1},{v:2}], [{v:2},{v:3},{v:4}], [{v:4},{v:7}] ]
 ```
 
-#### make an object from an array using a mapper function
+#### Make an object from an array using a mapper function
 ```js
 const arr2obj = R.curry((fn, arr) =>
   R.pipe(
@@ -809,7 +812,7 @@ const arr2obj = R.curry((fn, arr) =>
 // -> { abc: 'cba', def: 'fed' }
 ```
 
-#### look up the property corresponding to a string in a lookup object
+#### Look up the property corresponding to a string in a lookup object
 ```js
 const lookup = R.flip(R.prop);
 // usage:
