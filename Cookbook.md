@@ -40,6 +40,7 @@
 - [`unpivot`: Unpivot a table](#unpivot-a-table)
 - [`unpivotRest`: Unpivot any other columns in a table](#unpivot-any-other-columns-in-a-table)
 - [`pivot`: Pivot a table](#pivot-a-table)
+- [`pivotWith`: Pivot a table with a function to resolve conflicts (multiple values for the same attribute)](#pivot-a-table-with-a-function-to-resolve-conflicts-multiple-values-for-the-same-attribute)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -872,6 +873,29 @@ const pivot = R.curry((keyCol, valCol, table) => R.pipe(
 //   { key: "key1", attribute: "attribute1", value: 1 },  
 //   { key: "key1", attribute: "attribute3", value: 3 },  
 //   { key: "key2", attribute: "attribute1", value: 2 },  
+//   { key: "key2", attribute: "attribute2", value: 4 },
+// ])
+// result:
+// [{ key: key1, attribute1: 1, attribute3: 3 },
+//  { key: key2, attribute1: 2, attribute2: 4 }]
+```
+
+#### Pivot a table with a function to resolve conflicts (multiple values for the same attribute)
+```js
+const pivotWith = R.curry((keyCol, valCol, fn, table) => R.pipe(
+  R.groupWith(R.eqBy(R.omit([keyCol, valCol]))),
+  R.map((rowGroup) => R.reduce(
+    R.mergeWith(fn),
+    R.omit([keyCol, valCol], rowGroup[0]),
+    rowGroup.map((row) => ({ [row[keyCol]]: row[valCol] }))
+  )),
+)(table))
+// usage:
+// pivotWith("attribute", "value", R.min, [ 
+//   { key: "key1", attribute: "attribute1" , value: 1 },  
+//   { key: "key1", attribute: "attribute3" , value: 3 },  
+//   { key: "key2" , attribute: "attribute1" , value: 2 },  
+//   { key: "key2", attribute: "attribute1", value: 8 },  
 //   { key: "key2", attribute: "attribute2", value: 4 },
 // ])
 // result:
