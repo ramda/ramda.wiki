@@ -788,9 +788,11 @@ function separate(n, list) {
 ```
 
 #### Divide a list into n quantiles based on a comparator
+```js
 function quantile /*<T>*/(comparator /*: (v: T) => Ordinal*/, n /*: number*/, coll /*: T[] */) /*: T[][]*/ {
   let sorted = R.sortBy(comparator, coll);
   return separate(n, sorted);
 }
 // usage: quantile(R.prop('v'), 3, [{v:1},{v:2},{v:3},{v:7},{v:4},{v:2},{v:4},{v:1}])
 // -> [ [{v:1},{v:1},{v:2}], [{v:2},{v:3},{v:4}], [{v:4},{v:7}] ]
+```
