@@ -862,27 +862,9 @@ const unpivotRest = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R
 //  { attribute: attribute3, value: 3, key: key1 }]
 ```
 
-#### Pivot a table
-```js
-const pivot = R.curry((keyCol, valCol, table) => R.pipe(
-  R.groupWith(R.eqBy(R.omit([keyCol, valCol]))),
-  R.map((rowGroup) => R.mergeAll([R.omit([keyCol, valCol], rowGroup[0]), ...rowGroup.map((row) => ({ [row[keyCol]]: row[valCol] }))])),
-)(table))
-// usage:
-// pivot("attribute", "value", [  
-//   { key: "key1", attribute: "attribute1", value: 1 },  
-//   { key: "key1", attribute: "attribute3", value: 3 },  
-//   { key: "key2", attribute: "attribute1", value: 2 },  
-//   { key: "key2", attribute: "attribute2", value: 4 },
-// ])
-// result:
-// [{ key: key1, attribute1: 1, attribute3: 3 },
-//  { key: key2, attribute1: 2, attribute2: 4 }]
-```
-
 #### Pivot a table with a function to resolve conflicts (multiple values for the same attribute)
 ```js
-const pivotWith = R.curry((keyCol, valCol, fn, table) => R.pipe(
+const pivotWith = R.curry((fn, keyCol, valCol, table) => R.pipe(
   R.groupWith(R.eqBy(R.omit([keyCol, valCol]))),
   R.map((rowGroup) => R.reduce(
     R.mergeWith(fn),
@@ -891,11 +873,26 @@ const pivotWith = R.curry((keyCol, valCol, fn, table) => R.pipe(
   )),
 )(table))
 // usage:
-// pivotWith("attribute", "value", R.min, [ 
+// pivotWith(R.min, "attribute", "value", [ 
 //   { key: "key1", attribute: "attribute1" , value: 1 },  
 //   { key: "key1", attribute: "attribute3" , value: 3 },  
 //   { key: "key2" , attribute: "attribute1" , value: 2 },  
 //   { key: "key2", attribute: "attribute1", value: 8 },  
+//   { key: "key2", attribute: "attribute2", value: 4 },
+// ])
+// result:
+// [{ key: key1, attribute1: 1, attribute3: 3 },
+//  { key: key2, attribute1: 2, attribute2: 4 }]
+```
+
+#### Pivot a table
+```js
+const pivot = pivotWith(R.nthArg(0))
+// usage:
+// pivot("attribute", "value", [  
+//   { key: "key1", attribute: "attribute1", value: 1 },  
+//   { key: "key1", attribute: "attribute3", value: 3 },  
+//   { key: "key2", attribute: "attribute1", value: 2 },  
 //   { key: "key2", attribute: "attribute2", value: 4 },
 // ])
 // result:
