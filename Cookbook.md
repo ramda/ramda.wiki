@@ -796,3 +796,16 @@ function quantile /*<T>*/(comparator /*: (v: T) => Ordinal*/, n /*: number*/, co
 // usage: quantile(R.prop('v'), 3, [{v:1},{v:2},{v:3},{v:7},{v:4},{v:2},{v:4},{v:1}])
 // -> [ [{v:1},{v:1},{v:2}], [{v:2},{v:3},{v:4}], [{v:4},{v:7}] ]
 ```
+
+#### make an object from an array using a mapper function
+```js
+const arr2obj = R.curry((fn, arr) =>
+  R.pipe(
+    (list) => list.map(k => [k.toString(), fn(k)]),
+    R.fromPairs
+  )(arr)
+);
+// usage: arr2obj(R.reverse, ['abc', 'def'])
+// -> { abc: 'cba', def: 'fed' }
+```
+
