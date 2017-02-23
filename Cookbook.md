@@ -39,6 +39,7 @@
 - [`lookup`: Look up the property corresponding to a string in a lookup object](#look-up-the-property-corresponding-to-a-string-in-a-lookup-object)
 - [`unpivot`: Unpivot a table](#unpivot-a-table)
 - [`unpivotRest`: Unpivot any other columns in a table](#unpivot-any-other-columns-in-a-table)
+- [`pivot`: Pivot a table](#pivot-a-table)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -858,4 +859,22 @@ const unpivotRest = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R
 // result:
 // [{ attribute: attribute1, value: 1, key: key1 },
 //  { attribute: attribute3, value: 3, key: key1 }]
+```
+
+#### Pivot a table
+```js
+const pivot = R.curry((keyCol, valCol, table) => R.pipe(
+  R.groupWith(R.eqBy(R.omit([keyCol, valCol]))),
+  R.map((rowGroup) => R.mergeAll([R.omit([keyCol, valCol], rowGroup[0]), ...rowGroup.map((row) => ({ [row[keyCol]]: row[valCol] }))])),
+)(table))
+// usage:
+// pivot("attribute", "value", [  
+//   { key: "key1", attribute: "attribute1", value: 1 },  
+//   { key: "key1", attribute: "attribute3", value: 3 },  
+//   { key: "key2", attribute: "attribute1", value: 2 },  
+//   { key: "key2", attribute: "attribute2", value: 4 },
+// ])
+// result:
+// [{ key: key1, attribute1: 1, attribute3: 3 },
+//  { key: key2, attribute1: 2, attribute2: 4 }]
 ```
