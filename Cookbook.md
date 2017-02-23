@@ -14,6 +14,7 @@
 - [`objFromKeys`: Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [`mapKeys`: Map keys of an object](#map-keys-of-an-object)
 - [`renameKeys`: Rename keys of an object](#rename-keys-of-an-object)
+- [`renameBy`: Rename keys of an object by a function](#rename-keys-of-an-object-by-a-function)
 - [`overlaps`: Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [`objSize`: Get object size](#get-object-size)
 - [`findById`: Get object by id](#get-object-by-id)
@@ -238,6 +239,13 @@ mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
 const renameKeys = R.curry((keysMap, obj) =>
   R.reduce((acc, key) => R.assoc(keysMap[key] || key, obj[key], acc), {}, R.keys(obj))
 );
+```
+
+#### Rename keys of an object by a function
+```js
+const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs));
+// usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
+// -> { aA: 1, aB: 2, aC: 3 }
 ```
 
 ```js
@@ -824,7 +832,7 @@ const lookup = R.flip(R.prop);
 // -> 1
 ```
 
-### Unpivot a table
+#### Unpivot a table
 ```js
 const unpivot = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pipe(
   R.pick(cols),
@@ -838,7 +846,7 @@ const unpivot = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pip
 //  { attribute: attribute3, value: 3, key: key1 }]
 ```
 
-### Unpivot any other columns in a table
+#### Unpivot any other columns in a table
 ```js
 const unpivotRest = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R.pipe(
   R.omit(cols),
@@ -851,4 +859,3 @@ const unpivotRest = R.curry((cols, attrCol, valCol, table) => R.chain((row) => R
 // [{ attribute: attribute1, value: 1, key: key1 },
 //  { attribute: attribute3, value: 3, key: key1 }]
 ```
-
