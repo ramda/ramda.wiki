@@ -809,3 +809,11 @@ const arr2obj = R.curry((fn, arr) =>
 // -> { abc: 'cba', def: 'fed' }
 ```
 
+#### look up the property corresponding to a string in a lookup object
+```js
+const lookup = R.flip(R.prop);
+// usage:
+// let cache = lookup({ a: 1, b: 2, c: 3 });
+// cache('a')
+// -> 1
+```
