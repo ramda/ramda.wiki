@@ -774,3 +774,23 @@ console.log("zipLongest(ys, zs):", zipLongest(ys, zs))
 ```
 
 CodePen demo: https://codepen.io/icylace/pen/RKbaLp?editors=1012
+
+#### Separate a list into n parts
+```js
+function separate(n, list) {
+  var len = list.length;
+  var idxs = R.range(0, len);
+  var f = (_v, idx) => Math.floor(idx * n / len);
+  return R.values(R.addIndex(R.groupBy)(f, list));
+}
+// usage: separate(2, ['a','b','c','d','e'])
+// -> [['a','b','c'],['d','e']]
+```
+
+#### Divide a list into n quantiles based on a comparator
+function quantile /*<T>*/(comparator /*: (v: T) => Ordinal*/, n /*: number*/, coll /*: T[] */) /*: T[][]*/ {
+  let sorted = R.sortBy(comparator, coll);
+  return separate(n, sorted);
+}
+// usage: quantile(R.prop('v'), 3, [{v:1},{v:2},{v:3},{v:7},{v:4},{v:2},{v:4},{v:1}])
+// -> [ [{v:1},{v:1},{v:2}], [{v:2},{v:3},{v:4}], [{v:4},{v:7}] ]
