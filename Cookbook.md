@@ -41,6 +41,7 @@
 - [`unpivotRest`: Unpivot any other columns in a table](#unpivot-any-other-columns-in-a-table)
 - [`pivot`: Pivot a table](#pivot-a-table)
 - [`pivotWith`: Pivot a table with a function to resolve conflicts (multiple values for the same attribute)](#pivot-a-table-with-a-function-to-resolve-conflicts-multiple-values-for-the-same-attribute)
+- [SQL-style JOINs](#sql-style-joins)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -898,4 +899,59 @@ const pivot = pivotWith(R.nthArg(0))
 // result:
 // [{ key: key1, attribute1: 1, attribute3: 3 },
 //  { key: key2, attribute1: 2, attribute2: 4 }]
+```
+
+#### SQL-style JOINs
+```js
+let people = [{ id: 1, name: 'me' }, { id: 3, name: 'you' }];
+let transactions = [{ buyer: 1, seller: 10 }, { buyer: 2, seller: 5 }];
+
+const joinRight = R.curry((mapper1, mapper2, t1, t2) => {
+  let indexed = R.indexBy(mapper1, t1);
+  return t2.map((t2row) => R.merge(t2row, indexed[mapper2(t2row)]));
+});
+// usage: joinRight(R.prop('id'), R.prop('buyer'), people, transactions)
+// result:
+// [{ buyer: 1, seller: 10, id: 1, name: 'me' },
+//  { buyer: 2, seller: 5 }]
+
+const joinLeft = R.curry((f1, f2, t1, t2) => joinRight(f2, f1, t2, t1));
+// usage: joinLeft(R.prop('id'), R.prop('buyer'), people, transactions)
+// result:
+// [{ id: 1, name: me, buyer: 1, seller: 10 },
+//  { id: 3, name: 'you' }]
+
+const joinInner = R.curry((f1, f2, t1, t2) => {
+  let indexed = R.indexBy(f1, t1);
+  return R.chain((t2row) => {
+    let corresponding = indexed[f2(t2row)];
+    return corresponding ? [R.merge(t2row, corresponding)] : [];
+  }, t2);
+});
+// usage: joinInner(R.prop('id'), R.prop('buyer'), people, transactions)
+// result:
+// [{ buyer: 1, seller: 10, id: 1, name: 'me' }]
+
+const joinOuter = R.curry((f1, f2, t1, t2) => {
+  let o1 = R.indexBy(f1, t1);
+  let o2 = R.indexBy(f2, t2);
+  return R.values(R.mergeWith(R.merge, o1, o2));
+});
+// usage: joinOuter(R.prop('id'), R.prop('buyer'), people, transactions)
+// result:
+// [{ id: 1, name: 'me', buyer: 1, seller: 10 },
+//  { buyer: 2, seller: 5 },
+//  { id: 3, name: 'you' }]
+
+const nestedJoin = R.curry((f1, f2, newCol, t1, t2) => {
+  let indexed = R.indexBy(f1, t1);
+  return t2.map((t2row) => {
+    let corresponding = indexed[f2(t2row)];
+    return R.isNil(corresponding) ? t2row : R.assoc(newCol, corresponding, t2row);
+  });
+});
+// usage: nestedJoin(R.prop('id'), R.prop('buyer'), 'buyerObj', people, transactions)
+// result:
+// [{ buyer: 1, seller: 10, buyerObj: { id: 1, name: 'me' } },
+//  { buyer: 2, seller: 5 }]
 ```
