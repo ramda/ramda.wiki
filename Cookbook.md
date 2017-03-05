@@ -42,6 +42,7 @@
 - [`pivot`: Pivot a table](#pivot-a-table)
 - [`pivotWith`: Pivot a table with a function to resolve conflicts (multiple values for the same attribute)](#pivot-a-table-with-a-function-to-resolve-conflicts-multiple-values-for-the-same-attribute)
 - [SQL-style JOINs](#sql-style-joins)
+- [`size`: length for either arrays or objects](#size)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -954,4 +955,12 @@ const nestedJoin = R.curry((f1, f2, newCol, t1, t2) => {
 // result:
 // [{ buyer: 1, seller: 10, buyerObj: { id: 1, name: 'me' } },
 //  { buyer: 2, seller: 5 }]
+```
+
+#### `size`
+```js
+const size = R.pipe(R.values, R.length);
+// usage:
+// size({ a: 1, b: 2, c: 3 }); // -> 3
+// size(['a','b','c']); // -> 3
 ```
