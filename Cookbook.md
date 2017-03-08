@@ -247,7 +247,7 @@ const renameKeys = R.curry((keysMap, obj) =>
 
 #### Rename keys of an object by a function
 ```js
-const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs));
+const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs)(obj));
 // usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
 // -> { aA: 1, aB: 2, aC: 3 }
 ```
