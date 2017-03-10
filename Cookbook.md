@@ -43,6 +43,7 @@
 - [`pivotWith`: Pivot a table with a function to resolve conflicts (multiple values for the same attribute)](#pivot-a-table-with-a-function-to-resolve-conflicts-multiple-values-for-the-same-attribute)
 - [SQL-style JOINs](#sql-style-joins)
 - [`size`: length for either arrays or objects](#size)
+- [`flattenProp`: merge object property value with object](#flattenprop)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -963,4 +964,14 @@ const size = R.pipe(R.values, R.length);
 // usage:
 // size({ a: 1, b: 2, c: 3 }); // -> 3
 // size(['a','b','c']); // -> 3
+```
+
+#### `flattenProp`
+```js
+const flattenProp = R.curry((prop, obj) => R.merge(
+  R.omit([prop], obj),
+  R.propOr({}, prop, obj),
+));
+// usage:
+// flattenProp("b", { a: 1, b: { c: 3, d: 4 } }); // -> { a: 1, c: 3, d: 4 }
 ```
