@@ -968,7 +968,7 @@ const size = R.pipe(R.values, R.length);
 
 #### `spread`
 ```js
-const flattenProp = R.converge(R.merge, [R.dissoc, R.propOr({})])
+const spread = R.converge(R.merge, [R.dissoc, R.propOr({})])
 ));
 // usage:
 // spread("b", { a: 1, b: { c: 3, d: 4 } }); // -> { a: 1, c: 3, d: 4 }
