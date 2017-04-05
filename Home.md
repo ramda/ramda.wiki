@@ -18,7 +18,7 @@
 
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
 * [ramda-adjunct](https://github.com/char0n/ramda-adjunct) - Community maintained extension of Ramda
-* [typescript-ramda](https://github.com/donnut/typescript-ramda) - Type definitions for Ramda
+* [types/npm-ramda](https://github.com/types/npm-ramda) - Type definitions for Ramda
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda
 * [ramda-cli](https://github.com/raine/ramda-cli) - CLI tool for processing JSON with Ramda
