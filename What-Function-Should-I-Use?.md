@@ -38,7 +38,6 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to know if a condition is satisfied by all of the values | [all]
 | | I want to know if a condition is satisfied by any of the values | [any]
 | | I want to know if a condition is satisfied by none of the values | [none]
-| | I want to know if all values are unique | [allUniq]
 | | I want to replace a value at a specific index | [update]
 | | I want to replace a value at a specific index based on custom logic | [adjust] / [lensPath]
 | | I want to add a value at the start | [prepend]
@@ -144,7 +143,6 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [add]: http://ramdajs.com/0.23.0/docs/#add
 [addIndex]: http://ramdajs.com/0.23.0/docs/#addIndex
 [adjust]: http://ramdajs.com/0.23.0/docs/#adjust
-[allUniq]: http://ramdajs.com/0.23.0/docs/#allUniq
 [all]: http://ramdajs.com/0.23.0/docs/#all
 [allPass]: http://ramdajs.com/0.23.0/docs/#allPass
 [and]: http://ramdajs.com/0.23.0/docs/#and
