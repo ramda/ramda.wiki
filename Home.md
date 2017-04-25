@@ -14,6 +14,10 @@
 * [Thinking in Ramda](http://randycoulman.com/blog/categories/thinking-in-ramda/)
 * [Composing lenses in Ramda](https://www.linkedin.com/pulse/composing-lenses-ramda-vladim%C3%ADr-gorej)
 
+### Practice
+
+* [FP series on Paqmind](http://courses.paqmind.com/fp-beginner/)
+
 ### Related projects
 
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
