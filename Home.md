@@ -18,7 +18,7 @@
 
 ### Practice
 
-* [FP series on Paqmind](http://courses.paqmind.com/courses/fp-beginner/)
+* [FP series on Paqmind](http://paqmind.com/courses/fp-beginner/)
 
 ### Related projects
 
