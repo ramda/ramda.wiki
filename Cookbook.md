@@ -84,7 +84,7 @@ var setStyle = R.assoc('style');
 // Make all paragraphs and anchors red
 R.pipe(
   cssQuery('a, p'),
-  R.map(setStyle('color', 'red'))
+  R.map(setStyle({ color: 'red' }))
 )(document)
 ```
 
