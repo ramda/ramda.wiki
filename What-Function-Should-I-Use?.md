@@ -110,7 +110,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | I want to bind to a specific context | [bind]
 | | I want to lift a function | [lift] / [liftN]
 | | I want to memoize | [memoize]
-| Logic | I want apply a function based on conditional logic | [ifElse] / [cond] / [unless] / [when]
+| Logic | I want to apply a function based on conditional logic | [ifElse] / [cond] / [unless] / [when]
 | | I want to negate a value | [not]
 | | I want to know if either of two values are truthy | [or]
 | | I want to know if two values are truthy | [and]
