@@ -246,18 +246,18 @@ const renameKeys = R.curry((keysMap, obj) =>
 );
 ```
 
-#### Rename keys of an object by a function
-```js
-const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs)(obj));
-// usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
-// -> { aA: 1, aB: 2, aC: 3 }
-```
-
 ```js
 const input = { firstName: 'Elisia', age: 22, type: 'human' }
 
 renameKeys({ firstName: 'name', type: 'kind', foo: 'bar' })(input)
 //=> { name: 'Elisia', age: 22, kind: 'human' }
+```
+
+#### Rename keys of an object by a function
+```js
+const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs)(obj));
+// usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
+// -> { aA: 1, aB: 2, aC: 3 }
 ```
 
 #### Problem: Do any of these strings appear in another list?
