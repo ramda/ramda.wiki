@@ -20,6 +20,10 @@
 
 * [FP series on Paqmind](http://paqmind.com/courses/fp-beginner/)
 
+### Video Tutorials
+* [How Ramda Works](https://scrimba.com/casts/cnb2fJ)
+* [Ramda: Functional programming in JavaScript](https://www.youtube.com/watch?v=mk5rJuh_6IM)
+
 ### Related projects
 
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
