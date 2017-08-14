@@ -571,7 +571,10 @@ console.log(R.map(converter(n),initialScaleData))
 
 #### `inspect`: Use a spec to get some parts of a data structure
 
-``` javascript
+UPDATE (2017-08-14):  A newer version of `inspect` is included in this npm package:
+https://www.npmjs.com/package/icylace-object-utils
+
+```javascript
 //
 // Retrieves values from a data structure according to a given spec which
 // are then returned in an object keyed according to strings in the spec.
@@ -640,6 +643,9 @@ MeasureThat.net benchmarks: https://www.measurethat.net/Benchmarks/ShowResult/41
 ---
 
 #### `whereAll`: Sort of like a recursive version of Ramda's `where`
+
+UPDATE (2017-08-14):  A newer version of `whereAll` is included in this npm package:
+https://www.npmjs.com/package/icylace-object-utils
 
 ```javascript
 //
