@@ -44,6 +44,7 @@
 - [SQL-style JOINs](#sql-style-joins)
 - [`size`: length for either arrays or objects](#size)
 - [`spread`: merge object property value with object](#spread)
+- [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeProps)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -978,3 +979,18 @@ const spread = R.converge(R.merge, [R.dissoc, R.propOr({})]);
 // usage:
 // spread("b", { a: 1, b: { c: 3, d: 4 } }); // -> { a: 1, c: 3, d: 4 }
 ```
+
+#### `mergeProps`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```js
+const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
+// usage:
+// const obj = {
+//   foo: { fooInner: 1 },
+//   bar: { barInner: 2 }
+// };
+// 
+// const withSpread = { ...obj.foo, ...obj.bar }; //=> { fooInner: 1, barInner: 2 }
+// const withFunc = R.mergeProps(['foo', 'bar'], obj); //=> { fooInner: 1, barInner: 2 }
+
+
