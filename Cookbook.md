@@ -44,7 +44,7 @@
 - [SQL-style JOINs](#sql-style-joins)
 - [`size`: length for either arrays or objects](#size)
 - [`spread`: merge object property value with object](#spread)
-- [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeProps)
+- [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
