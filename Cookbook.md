@@ -991,7 +991,7 @@ const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
 // };
 // 
 // const withSpread = { ...obj.foo, ...obj.bar }; //=> { fooInner: 1, barInner: 2 }
-// const withFunc = R.mergeProps(['foo', 'bar'], obj); //=> { fooInner: 1, barInner: 2 }
+// const withFunc = mergeProps(['foo', 'bar'], obj); //=> { fooInner: 1, barInner: 2 }
 ```
 
 
