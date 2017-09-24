@@ -45,6 +45,7 @@
 - [`size`: length for either arrays or objects](#size)
 - [`spread`: merge object property value with object](#spread)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
+- [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -994,4 +995,12 @@ const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
 // const withFunc = mergeProps(['foo', 'bar'], obj); //=> { fooInner: 1, barInner: 2 }
 ```
 
-
+#### `lensEq`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```javascript
+const lensEq = R.curryN(3, (lens, val, data) => R.pipe(R.view(lens), R.equals(val))(data));
+// usage:
+// lensEq(R.lensIndex(0), 1, [0, 1, 2]); // => false
+// lensEq(R.lensIndex(1), 1, [0, 1, 2]); // => true
+// lensEq(R.lensPath(['a', 'b']), 'foo', { a: { b: 'foo' } }) // => true
+```
