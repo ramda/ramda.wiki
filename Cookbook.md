@@ -46,6 +46,7 @@
 - [`spread`: merge object property value with object](#spread)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
+- [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1003,4 +1004,17 @@ const lensEq = R.curryN(3, (lens, val, data) => R.pipe(R.view(lens), R.equals(va
 // lensEq(R.lensIndex(0), 1, [0, 1, 2]); // => false
 // lensEq(R.lensIndex(1), 1, [0, 1, 2]); // => true
 // lensEq(R.lensPath(['a', 'b']), 'foo', { a: { b: 'foo' } }) // => true
+```
+
+#### `lensSatisfies`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```javascript
+const lensSatisfies = R.curryN(3,
+  (predicate, lens, data) => R.pipe(R.view(lens), predicate, R.equals(true))(data)
+);
+// usage:
+// lensSatisfies(R.equals(true), R.lensIndex(0), [false, true, 1]); // => false
+// lensSatisfies(R.equals(true), R.lensIndex(1), [false, true, 1]); // => true
+// lensSatisfies(R.equals(true), R.lensIndex(2), [false, true, 1]); // => false
+// lensSatisfies(R.identity, R.lensProp('x'), { x: 1 }); // => false 
 ```
