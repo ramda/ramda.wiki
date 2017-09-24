@@ -54,7 +54,7 @@
 Feel free to contribute to Ramda Cookbook by adding a snippet you've found useful.
 
 #### Pick values a from list by indexes
-
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
 // :: [Number] -> [a] -> [a]
 var pickIndexes = R.compose(R.values, R.pickAll);
@@ -64,7 +64,7 @@ pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 [Source](https://github.com/ramda/ramda/issues/1123#issuecomment-106272868)
 
 #### Create a `list` function
-
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 https://clojuredocs.org/clojure.core/list
 
 ```js
@@ -233,7 +233,7 @@ mapKeys(R.toUpper, { a: 1, b: 2, c: 3 }); // { A: 1, B: 2, C: 3 }
 ```
 
 #### Rename keys of an object
-
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
 /**
  * Creates a new object with the own properties of the provided object, but the
@@ -258,6 +258,7 @@ renameKeys({ firstName: 'name', type: 'kind', foo: 'bar' })(input)
 ```
 
 #### Rename keys of an object by a function
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as `renameKeysWith`
 ```js
 const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs)(obj));
 // usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
