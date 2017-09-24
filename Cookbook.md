@@ -1001,10 +1001,14 @@ const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```javascript
 const lensEq = R.curryN(3, (lens, val, data) => R.pipe(R.view(lens), R.equals(val))(data));
+const lensNotEq = R.complement(lensEq);
 // usage:
 // lensEq(R.lensIndex(0), 1, [0, 1, 2]); // => false
 // lensEq(R.lensIndex(1), 1, [0, 1, 2]); // => true
 // lensEq(R.lensPath(['a', 'b']), 'foo', { a: { b: 'foo' } }) // => true
+// lensNotEq(R.lensIndex(0), 1, [0, 1, 2]); // => true
+// lensNotEq(R.lensIndex(1), 1, [0, 1, 2]); // => false
+// lensNotEq(R.lensPath(['a', 'b']), 'foo', { a: { b: 'foo' } }) // => false 
 ```
 
 #### `lensSatisfies`
