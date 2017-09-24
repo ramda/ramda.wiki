@@ -47,6 +47,7 @@
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
+- [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1017,4 +1018,17 @@ const lensSatisfies = R.curryN(3,
 // lensSatisfies(R.equals(true), R.lensIndex(1), [false, true, 1]); // => true
 // lensSatisfies(R.equals(true), R.lensIndex(2), [false, true, 1]); // => false
 // lensSatisfies(R.identity, R.lensProp('x'), { x: 1 }); // => false 
+```
+
+#### `viewOr`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```javascript
+const viewOr = R.curryN(3,
+  (defaultValue, lens, data) => R.defaultTo(defaultValue, R.view(lens, data))
+);
+//usage:
+// viewOr('N/A', R.lensProp('x'), {}); // => 'N/A'
+// viewOr('N/A', R.lensProp('x'), { x: 1 }); // => 1
+// viewOr('some', R.lensProp('y'), { y: null }); // => 'some'
+// viewOr('some', R.lensProp('y'), { y: false }); // => false 
 ```
