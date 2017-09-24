@@ -65,6 +65,7 @@ pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 
 #### Create a `list` function
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+
 https://clojuredocs.org/clojure.core/list
 
 ```js
