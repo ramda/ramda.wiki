@@ -1017,11 +1017,16 @@ part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 const lensSatisfies = R.curryN(3,
   (predicate, lens, data) => R.pipe(R.view(lens), predicate, R.equals(true))(data)
 );
+const lensNotSatisfy = complement(lensSatisfies);
 // usage:
 // lensSatisfies(R.equals(true), R.lensIndex(0), [false, true, 1]); // => false
 // lensSatisfies(R.equals(true), R.lensIndex(1), [false, true, 1]); // => true
 // lensSatisfies(R.equals(true), R.lensIndex(2), [false, true, 1]); // => false
 // lensSatisfies(R.identity, R.lensProp('x'), { x: 1 }); // => false 
+// lensNotSatisfy(R.equals(true), R.lensIndex(0), [false, true, 1]); // => true
+// lensNotSatisfy(R.equals(true), R.lensIndex(1), [false, true, 1]); // => false
+// lensNotSatisfy(R.equals(true), R.lensIndex(2), [false, true, 1]); // => true
+// lensNotSatisfy(R.identity, R.lensProp('x'), { x: 1 }); // => true
 ```
 
 #### `viewOr`
