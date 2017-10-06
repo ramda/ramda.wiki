@@ -15,6 +15,7 @@
 * [Hands-on Functional Programming with Ramda.js](https://www.sitepoint.com/functional-programming-with-ramda/)
 * [Thinking in Ramda](http://randycoulman.com/blog/categories/thinking-in-ramda/)
 * [Composing lenses in Ramda](https://www.linkedin.com/pulse/composing-lenses-ramda-vladim%C3%ADr-gorej)
+* [Functional Lenses in JavaScript](https://www.linkedin.com/pulse/functional-lenses-javascript-vladim%C3%ADr-gorej/)
 
 ### Practice
 
