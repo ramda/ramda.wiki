@@ -46,6 +46,7 @@
 - [`spread`: merge object property value with object](#spread)
 - [`paths`: Acts as multiple path: arrays of paths in, array of values out. Preserves order](#paths)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
+- [`mergePaths`: Merge objects under corresponding paths](#mergepaths)
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
@@ -1001,7 +1002,7 @@ const paths = R.curry((paths, obj) => R.ap([R.path(__, obj)], paths));
 #### `mergeProps`
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
-const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
+const mergeProps = R.curryN(2, R.pipe(R.props, R.mergeAll));
 // usage:
 // const obj = {
 //   foo: { fooInner: 1 },
@@ -1010,6 +1011,20 @@ const mergeProps = R.curry((ps, obj) => R.mergeAll(R.props(ps, obj)));
 // 
 // const withSpread = { ...obj.foo, ...obj.bar }; //=> { fooInner: 1, barInner: 2 }
 // const withFunc = mergeProps(['foo', 'bar'], obj); //=> { fooInner: 1, barInner: 2 }
+```
+
+#### `mergePaths`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```js
+// RA === ramda-adjunct
+const mergePaths = R.curryN(2, R.pipe(RA.paths, R.mergeAll))
+
+// usage:
+// const obj = {
+//   foo: { fooInner: { fooInner2: 1 } },
+//   bar: { barInner: 2 }
+// };
+// mergePaths([['foo', 'fooInner'], ['bar']], obj); //=> { fooInner2: 1, barInner: 2 }
 ```
 
 #### `lensEq`
