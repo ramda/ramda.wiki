@@ -44,6 +44,7 @@
 - [SQL-style JOINs](#sql-style-joins)
 - [`size`: length for either arrays or objects](#size)
 - [`spread`: merge object property value with object](#spread)
+- [`paths`: Acts as multiple path: arrays of paths in, array of values out. Preserves order](#paths)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
@@ -983,6 +984,18 @@ const size = R.pipe(R.values, R.length);
 const spread = R.converge(R.merge, [R.dissoc, R.propOr({})]);
 // usage:
 // spread("b", { a: 1, b: { c: 3, d: 4 } }); // -> { a: 1, c: 3, d: 4 }
+```
+
+#### `paths`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```js
+const paths = R.curry((paths, obj) => R.ap([R.path(__, obj)], paths));
+// usage:
+// const obj = {
+//   a: { b: { c: 1 } },
+//   x: 2,
+// };
+// paths([['a', 'b', 'c'], ['x']], obj); //=> [1, 2]
 ```
 
 #### `mergeProps`
