@@ -990,7 +990,7 @@ const spread = R.converge(R.merge, [R.dissoc, R.propOr({})]);
 #### `paths`
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
-const paths = R.curry((paths, obj) => R.ap([R.path(__, obj)], paths));
+const paths = R.curry((paths, obj) => R.ap([R.path(R.__, obj)], paths));
 // usage:
 // const obj = {
 //   a: { b: { c: 1 } },
