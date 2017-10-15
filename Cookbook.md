@@ -47,7 +47,8 @@
 - [`paths`: Acts as multiple path: arrays of paths in, array of values out. Preserves order](#paths)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`mergePaths`: Merge objects under corresponding paths](#mergepaths)
-- [`mergeProp`: Create a new object with the own properties of the object under the `p` merged with the own properties of the provided `source`. If a key exists in both objects, the value from the `source` object will be used.](#mergeprop)
+- [`mergeProp`: Create a new object with the own properties of the object under the `p` merged with the own properties of the provided `source`. If a key exists in both objects, the value from the `source` object will be used](#mergeprop)
+- [`mergePath`: Create a new object with the own properties of the object under the `path` merged with the own properties of the provided `source`. If a key exists in both objects, the value from the `source` object will be used](#mergepath)
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
@@ -1035,11 +1036,25 @@ part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 const mergeProp = R.curry((p, subj, obj) => RA.mergePath(R.of(p), subj, obj));
 
 // usage:
-// RA.mergePath(
+// RA.mergeProp(
 //   'outer',
 //   { foo: 3, bar: 4 },
 //   { outer: { foo: 2 } }
 // ); //=> { outer: { foo: 3, bar: 4 }
+```
+
+#### `mergePath`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```js
+// RA === ramda-adjunct
+const mergePath = R.curry((path, source, obj) => R.over(R.lensPath(path), R.flip(R.merge)(source), obj));
+
+// usage:
+// RA.mergePath(
+//   ['outer', 'inner'],
+//   { foo: 3, bar: 4 },
+//   { outer: { inner: { foo: 2 } } }
+// ); //=> { outer: { inner: { foo: 3, bar: 4 } }
 ```
 
 #### `lensEq`
