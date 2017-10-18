@@ -2,7 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ## Recipes
 
-- [`pickIndexes`: Pick values a from list by indexes](#pick-values-a-from-list-by-indexes)
+- [`pickIndexes`: Pick values from a list by indexes](#pick-values-a-from-list-by-indexes)
 - [`list`: Create a `list` function](#create-a-list-function)
 - [`cssQuery` / `setStyle`: Mess with the DOM](#mess-with-the-dom)
 - [Apply a list of functions in a specific order into a list of values](#apply-a-list-of-functions-in-a-specific-order-into-a-list-of-values)
