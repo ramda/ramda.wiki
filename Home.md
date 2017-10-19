@@ -45,6 +45,7 @@
 * [Alternate Docs filter](https://gist.github.com/jethrolarson/1b82720ed09195ee0a37) - Userscript: Live-filter docs by signature, function name, or type
 * [ramda-destruct](https://github.com/raine/ramda-destruct) - Clean up required or imported ramda functions 
 * [ramda-loader](https://github.com/dumconstantin/ramda-loader) - Ramda loader and debugger for Webpack
+* [ramda-chrome-docs](https://chrome.google.com/webstore/detail/ramda-docs/pglohphegkildojgiggolcilcinhdacg?authuser=1) - Chrome extension to display Ramda docs
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
