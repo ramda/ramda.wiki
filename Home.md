@@ -46,6 +46,7 @@
 * [ramda-destruct](https://github.com/raine/ramda-destruct) - Clean up required or imported ramda functions 
 * [ramda-loader](https://github.com/dumconstantin/ramda-loader) - Ramda loader and debugger for Webpack
 * [ramda-chrome-docs](https://chrome.google.com/webstore/detail/ramda-docs/pglohphegkildojgiggolcilcinhdacg?authuser=1) - Chrome extension to display Ramda docs
+* [ramda-suggest](https://github.com/domtronn/ramda-suggest) - CLI tool to suggest functions given sample inputs and outputs.
 
 ### Other
 * [Upgrade Guides](https://github.com/ramda/ramda/issues?q=label%3A%22upgrade+guide%22) (Changelogs)
