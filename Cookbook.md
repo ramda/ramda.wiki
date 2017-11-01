@@ -52,6 +52,7 @@
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
+- [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1095,9 +1096,21 @@ part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 const viewOr = R.curryN(3,
   (defaultValue, lens, data) => R.defaultTo(defaultValue, R.view(lens, data))
 );
-//usage:
+// usage:
 // viewOr('N/A', R.lensProp('x'), {}); // => 'N/A'
 // viewOr('N/A', R.lensProp('x'), { x: 1 }); // => 1
 // viewOr('some', R.lensProp('y'), { y: null }); // => 'some'
 // viewOr('some', R.lensProp('y'), { y: false }); // => false 
+```
+
+### `omitIndexes`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```javascript
+// helpers
+const rejectIndexed = R.addIndex(R.reject);
+const containsIndex = R.curry((indexes, val, index) => R.contains(index, indexes));
+
+const omitIndexes = R.curry((indexes, list) => rejectIndexed(containsIndex(indexes), list));
+// usage:
+// omitIndexes([-1, 1, 3], ['a', 'b', 'c', 'd']); //=> ['a', 'c']
 ```
