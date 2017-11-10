@@ -43,7 +43,7 @@
 - [`pivotWith`: Pivot a table with a function to resolve conflicts (multiple values for the same attribute)](#pivot-a-table-with-a-function-to-resolve-conflicts-multiple-values-for-the-same-attribute)
 - [SQL-style JOINs](#sql-style-joins)
 - [`size`: length for either arrays or objects](#size)
-- [`spread`: merge object property value with object](#spread)
+- [`spreadPath`: Spreads object under property path onto provided object](#spreadpath)
 - [`paths`: Acts as multiple path: arrays of paths in, array of values out. Preserves order](#paths)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`mergePaths`: Merge objects under corresponding paths](#mergepaths)
@@ -983,11 +983,15 @@ const size = R.pipe(R.values, R.length);
 // size(['a','b','c']); // -> 3
 ```
 
-#### `spread`
+#### `spreadPath`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
-const spread = R.converge(R.merge, [R.dissoc, R.propOr({})]);
+const spreadPath = R.curryN(2, R.converge(R.merge, [R.dissocPath, R.pathOr({})]));
 // usage:
-// spread("b", { a: 1, b: { c: 3, d: 4 } }); // -> { a: 1, c: 3, d: 4 }
+// spreadPath(
+//   ['b1', 'b2'],
+//   { a: 1, b1: { b2: { c: 3, d: 4 } } }
+// ); // => { a: 1, c: 3, d: 4, b1: {} };
 ```
 
 #### `paths`
