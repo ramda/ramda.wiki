@@ -45,6 +45,7 @@
 - [`size`: length for either arrays or objects](#size)
 - [`spreadPath`: Spreads object under property path onto provided object](#spreadpath)
 - [`spreadProp`: Spreads object under property onto provided object](#spreadprop)
+- [`flattenPath`: Flattens a property path so that its fields are spread out into the provided object](#flattenpath)
 - [`paths`: Acts as multiple path: arrays of paths in, array of values out. Preserves order](#paths)
 - [`mergeProps`: functional equivalent of merging object properties with object spread operator](#mergeprops)
 - [`mergePaths`: Merge objects under corresponding paths](#mergepaths)
@@ -1003,6 +1004,18 @@ const spreadProp = R.curry((prop, obj) => RA.spreadPath(R.of(prop), obj));
 // usage:
 // spreadProp('b', { a: 1, b: { c: 3, d: 4 } }); // => { a: 1, c: 3, d: 4 };
 ```
+
+#### `flattenPath`
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+```js
+const flattenPath = R.curry((path, obj) => R.merge(obj, R.pathOr({}, path, obj)));
+// usage:
+// flattenPath(
+//   ['b1', 'b2'],
+//   { a: 1, b1: { b2: { c: 3, d: 4 } } }
+// ); // => { a: 1, c: 3, d: 4, b1: { b2: { c: 3, d: 4 } } };
+```
+
 
 #### `paths`
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
