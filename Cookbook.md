@@ -158,9 +158,9 @@ var parseJSON = function(str) {
 // String -> Future Object
 // So we can .chain() them together
 var getNewTitles = R.compose(
-  R.map(R.map(R.prop('title'))), // Just get the titles of the items :: Future [Object] -> Future [String]
+  R.map(R.pluck('title')), // Just get the titles of the items :: Future [Object] -> Future [String]
   R.map(R.filter(R.prop('new'))), // Filter the response?  :: Future [Object] -> Future [Object]
-  R.map(R.prop('items')), // Get the items out of it? :: Future Object -> Future []
+  R.pluck('items'), // Get the items out of it? :: Future Object -> Future []
   R.chain(parseJSON),
   fetch
 );
@@ -172,7 +172,7 @@ getNewTitles('/products.json').fork(console.error, console.log);
 // Bonus: Make one ajax request dependent on another
 var fetchDependent = R.compose(
   R.chain(fetch),
-  R.map(R.prop('url')),
+  R.pluck('url'),
   R.chain(parseJSON),
   fetch
 );
