@@ -38,7 +38,7 @@
 * [rcb](https://github.com/enten/rcb) - Ramda Cookbook implementation
 * [RamdaScript](https://github.com/yosbelms/ramdascript) - JavaScript in the Ramda way
 
-### Tools
+### Tools :alien:
 
 * [Command Line Documentation](https://gist.github.com/raine/413b9ed9fd437942af0e) - Gist: Browse docs from the command-line
 * [alfred-ramda-workflow](https://github.com/raine/alfred-ramda-workflow) - Browse Ramda functions with Alfred 2
