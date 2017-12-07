@@ -10,6 +10,7 @@ What Ramda's functions are also known as in other languages and libraries:
 | [`any`](https://ramdajs.com/docs/#any)                 | `some`                               |
 | [`chain`](https://ramdajs.com/docs/#chain)             | `flatMap`, `bind`                    |
 | [`cond`](https://ramdajs.com/docs/#cond)               | `match`                              |
+| [`filter`](https://ramdajs.com/docs/#filter)           | `grep`                               |
 | [`head`](https://ramdajs.com/docs/#chain)              | `first`, `car`                       |
 | [`merge`](https://ramdajs.com/docs/#merge)             | `extend`, `assign`, `mixin`          |
 | [`reduce`](https://ramdajs.com/docs/#reduce)           | `foldl`                              |
