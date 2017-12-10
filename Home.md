@@ -37,6 +37,7 @@
 * [Sanctuary](https://github.com/plaid/sanctuary) - :see_no_evil: Refuge from unsafe JavaScript
 * [rcb](https://github.com/enten/rcb) - Ramda Cookbook implementation
 * [RamdaScript](https://github.com/yosbelms/ramdascript) - JavaScript in the Ramda way
+* [Ramda Extension](https://github.com/tommmyy/ramda-extension) - Helpful set of functions built on the top of Ramda with Ramda-style docs
 
 ### Tools :alien:
 
