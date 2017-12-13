@@ -978,6 +978,23 @@ const nestedJoin = R.curry((f1, f2, newCol, t1, t2) => {
 //  { buyer: 2, seller: 5 }]
 ```
 
+#### `mode`: Return most common item from a list
+[Get a common value from array #2410](https://github.com/ramda/ramda/issues/2410)
+```javascript
+const occurences = reduce((acc, x) => ({
+  ...acc,
+  [x]: pipe(defaultTo(0), inc)(acc[x])
+}), Object.create(null));
+
+const largestPair = reduce(([k0, v0], [k1, v1]) => {
+  const maxVal = max(v0, v1);
+  const keyOfLargest = maxVal > v0 ? k1 : k0;
+  return [keyOfLargest, maxVal];
+}, [null, -Infinity]);
+
+const mode = pipe(occurences, toPairs, largestPair, head);
+```
+
 #### `size`
 ```js
 const size = R.pipe(R.values, R.length);
