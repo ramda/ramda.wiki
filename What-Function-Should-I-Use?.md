@@ -31,6 +31,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | take a value from a specific index | [nth]
 | | take the first occurrence of a value based on custom logic | [find]
 | | take the last occurrence of a value based on custom logic | [findLast]
+| | know if a specific value is present | [contains]
 | | know where the first occurrence of a value is | [indexOf]
 | | know where the first occurrence of a value is based on custom logic | [findIndex]
 | | know where the last occurrence of a value is | [lastIndexOf]
@@ -161,6 +162,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [composeP]: http://ramdajs.com/docs/#composeP
 [concat]: http://ramdajs.com/docs/#concat
 [cond]: http://ramdajs.com/docs/#cond
+[contains]: http://ramdajs.com/docs/#contains
 [converge]: http://ramdajs.com/docs/#converge
 [curry]: http://ramdajs.com/docs/#curry
 [dec]: http://ramdajs.com/docs/#dec
