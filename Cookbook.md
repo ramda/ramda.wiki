@@ -485,9 +485,9 @@ flattenObj({a:1, b:{c:3}, d:{e:{f:6}, g:[{h:8, i:9}, 0]}})
 
 #### Sort a List by array of props (if first prop equivalent, sort by second, etc.)
 ``` javascript
-const variadicEither = (head, ...tail) => R.reduce(R.either, head, tail);
-const makeComparator = (prop) => R.comparator((a,b) => R.gt(R.prop(prop, a), R.prop(prop, b)));
-const sortByProps = (props, list) => R.sort(variadicEither(...R.map(makeComparator, props)), list)
+const firstTruthy = ([head, ...tail]) => R.reduce(R.either, head, tail);
+const makeComparator = (propName) => R.comparator((a, b) => R.gt(R.prop(propName, a), R.prop(propName, b)));
+const sortByProps = (props, list) => R.sort(firstTruthy(R.map(makeComparator, props)), list)
 
 sortByProps(["a","b","c"], [{a:1,b:2,c:3}, {a:10,b:10,c:10}, {a:10,b:6,c:0}, {a:1, b:2, c:1}, {a:100}])
 
