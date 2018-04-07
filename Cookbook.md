@@ -1168,6 +1168,7 @@ const overIf = curry((lens, fn) => unless(o(isNil, view(lens)), over(lens, fn)))
 // overIf(lensPath(['x', 'y']), toUpper)({x: {y: 'foo'}}); // => {"x": {"y": "FOO"}}
 // overIf(lensPath(['x', 'y']), toUpper)({x: {z: 'foo'}}); // => {"x": {"z": "foo"}}
 ```
+Also consider [L-optional](https://github.com/calmm-js/partial.lenses/#L-optional) from [partial.lenses](https://github.com/calmm-js/partial.lenses) library.
 
 ### `omitIndexes`
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
