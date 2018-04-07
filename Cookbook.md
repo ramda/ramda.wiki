@@ -55,6 +55,7 @@
 - [`lensEq`: Returns `true` if data structure focused by the given lens equals provided value](#lenseq)
 - [`lensSatisfies`: Returns `true` if data structure focused by the given lens satisfies the predicate](#lenssatisfies)
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
+- [`overIf`: Applies `over` to lens only if lens value is not `null` or `undefined`](#overif)
 - [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -1157,6 +1158,15 @@ const viewOr = R.curryN(3,
 // viewOr('N/A', R.lensProp('x'), { x: 1 }); // => 1
 // viewOr('some', R.lensProp('y'), { y: null }); // => 'some'
 // viewOr('some', R.lensProp('y'), { y: false }); // => false 
+```
+
+### `overIf`
+Applies `over` to lens only if lens value is not `null` or `undefined`:
+```js
+const overIf = curry((lens, fn) => unless(o(isNil, view(lens)), over(lens, fn)));
+// usage:
+// overIf(lensPath(['x', 'y']), toUpper)({x: {y: 'foo'}}); // => {"x": {"y": "FOO"}}
+// overIf(lensPath(['x', 'y']), toUpper)({x: {z: 'foo'}}); // => {"x": {"z": "foo"}}
 ```
 
 ### `omitIndexes`
