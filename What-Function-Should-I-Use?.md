@@ -63,6 +63,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | combine two lists into a list of unique values based on custom logic | [unionWith]
 | | combine two lists into a list of pairs | [zip]
 | | combine two lists into a list of pairs based on custom logic | [zipWith]
+| | convert list of object to one object | [indexBy]
 |Object| change every value | [map] / [mapObjIndexed]
 | | select a specific key's value | [prop] / [path]
 | | select a specific key's value or return a default if it is not found | [propOr] / [pathOr]
