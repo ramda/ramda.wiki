@@ -198,6 +198,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [ifElse]: http://ramdajs.com/docs/#ifElse
 [inc]: http://ramdajs.com/docs/#inc
 [indexOf]: http://ramdajs.com/docs/#indexOf
+[indexBy]: http://ramdajs.com/docs/#indexBy
 [init]: http://ramdajs.com/docs/#init
 [insertAll]: http://ramdajs.com/docs/#insertAll
 [insert]: http://ramdajs.com/docs/#insert
