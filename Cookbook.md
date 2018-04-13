@@ -234,11 +234,14 @@ objFromKeys(fs.readFileSync, files);
 #### Make an object out of a list, with keys derived form each element
 
 ```js
-const objFromListWith = R.curry((fn, list) => R.chain(R.zipObj, R.map(fn), list)(list))
+const objFromListWith = R.curry((fn, list) => R.chain(R.zipObj, R.map(fn))(list))
 ```
 
 ```js
-objFromListWith(R.prop('id'), [{ id: 'foo', name: 'John' }, { id: 'bar', name: 'Jane' }])
+objFromListWith(
+  R.prop('id'),
+  [{ id: 'foo', name: 'John' }, { id: 'bar', name: 'Jane' }]
+)
 // => { foo: { id: 'foo', name: 'John' }, bar: { id: 'bar', name: 'Jane' } }
 ```
 
