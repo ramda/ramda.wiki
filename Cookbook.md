@@ -12,6 +12,7 @@
 - [`defaults`: Set properties only if they don't exist](#set-properties-only-if-they-dont-exist)
 - [`methodNames`: Get an object's method names](#get-an-objects-method-names)
 - [`objFromKeys`: Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
+- [`objFromListWith`: Returns an object from a given list where the key name for each value is the result of calling the specified function with the value](#make-an-object-out-of-a-list-with-keys-derived-from-each-element)
 - [`mapKeys`: Map keys of an object](#map-keys-of-an-object)
 - [`renameKeys`: Rename keys of an object](#rename-keys-of-an-object)
 - [`renameBy`: Rename keys of an object by a function](#rename-keys-of-an-object-by-a-function)
@@ -228,6 +229,17 @@ const objFromKeys = R.curry((fn, keys) =>
 const files = ['diary.txt', 'shopping.txt'];
 objFromKeys(fs.readFileSync, files);
 // => { 'diary.txt': 'Dear diary...', ... }
+```
+
+#### Make an object out of a list, with keys derived form each element
+
+```js
+const objFromListWith = R.curry((fn, list) => R.chain(R.zipObj, R.map(fn), list)(list))
+```
+
+```js
+objFromListWith(R.prop('id'), [{ id: 'foo', name: 'John' }, { id: 'bar', name: 'Jane' }])
+// => { foo: { id: 'foo', name: 'John' }, bar: { id: 'bar', name: 'Jane' } }
 ```
 
 #### Map keys of an object
