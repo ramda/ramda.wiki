@@ -268,6 +268,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [reduceRight]: http://ramdajs.com/docs/#reduceRight
 [reduce]: http://ramdajs.com/docs/#reduce
 [reject]: http://ramdajs.com/docs/#reject
+[remove]: http://ramdajs.com/docs/#remove
 [reverse]: http://ramdajs.com/docs/#reverse
 [scan]: http://ramdajs.com/docs/#scan
 [slice]: http://ramdajs.com/docs/#slice
