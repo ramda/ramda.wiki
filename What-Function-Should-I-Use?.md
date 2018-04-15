@@ -16,6 +16,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | remove values based on custom logic | [reject]
 | | remove all duplicates | [uniq]
 | | remove all duplicates based on custom logic | [uniqWith]
+| | remove values based on index | [remove]
 | | remove values from the start | [drop]
 | | remove values from the start based on custom logic | [dropWhile]
 | | remove values from the end | [dropLast]
