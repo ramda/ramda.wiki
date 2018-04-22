@@ -1203,12 +1203,14 @@ See [assocPath](http://ramdajs.com/docs/#assocPath)
 ```JavaScript
 // assocPaths :: (([path], [*]) -> Object) -> Object
 // path = [String | Int]
-import { assocPath, converge, compose, mergeAll, unapply, zipWith } from 'ramda'
+import { assocPath, converge, compose, flip, reverse, mergeAll, pipe, unapply, zipWith } from 'ramda'
 
 //point-free
-const assocPaths = compose(converge(unapply(mergeAll)), zipWith(assocPath))
+const assocPaths = pipe(zipWith(assocPath), reverse, converge(unapply(mergeAll)))
 
-const out = assocPaths([[ 'prop1', 'prop11' ], [ 'prop2', 'prop21', 'prop211' ], ['prop3', 'prop31']], [ 5, 6, 7 ])({ base: 42 }) 
+//usage:
+const helper = assocPaths([[ 'prop1', 'prop11' ], [ 'prop2', 'prop21', 'prop211' ], ['prop3', 'prop31']], [ 5, 6, 7 ])
+const out = helper({ base: 42, prop1: { prop11: 20 } }) 
 console.log(out)
 // returns => { base: 42,​​​​​​​​​ prop1: { prop11: 5 },​​​​​​​​​​ prop2: { prop21: { prop211: 6 } },​​​​​​​​​​ prop3: { prop31: 7 } }​​​​​
 ```
