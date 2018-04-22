@@ -58,7 +58,7 @@
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
 - [`overIf`: Applies `over` to lens only if lens value is not `null` or `undefined`](#overif)
 - [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
-- [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocPaths)
+- [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocpaths)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
