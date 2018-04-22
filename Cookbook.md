@@ -1203,7 +1203,7 @@ See [assocPath](http://ramdajs.com/docs/#assocPath)
 ```JavaScript
 // assocPaths :: (([path], [*]) -> Object) -> Object
 // path = [String | Int]
-import { assocPath, converge, compose, flip, reverse, mergeAll, pipe, unapply, zipWith } from 'ramda'
+import { assocPath, converge, mergeAll, pipe, reverse, unapply, zipWith } from 'ramda'
 
 //point-free
 const assocPaths = pipe(zipWith(assocPath), reverse, converge(unapply(mergeAll)))
