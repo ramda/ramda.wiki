@@ -58,6 +58,7 @@
 - [`viewOr`: Returns a "view" of the given data structure, determined by the given lens. The lens's focus determines which portion of the data structure is visible. Returns the defaultValue if "view" is null, undefined or NaN; otherwise the "view" is returned.](#viewor)
 - [`overIf`: Applies `over` to lens only if lens value is not `null` or `undefined`](#overif)
 - [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
+- [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocPaths)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1195,4 +1196,19 @@ const containsIndex = R.curry((indexes, val, index) => R.contains(index, indexes
 const omitIndexes = R.curry((indexes, list) => rejectIndexed(containsIndex(indexes), list));
 // usage:
 // omitIndexes([-1, 1, 3], ['a', 'b', 'c', 'd']); //=> ['a', 'c']
+```
+
+### `assocPaths`
+See [assocPath](http://ramdajs.com/docs/#assocPath)
+```JavaScript
+// assocPaths :: (([path], [*]) -> Object) -> Object
+// path = [String | Int]
+import { assocPath, converge, compose, mergeAll, unapply, zipWith } from 'ramda'
+
+//point-free
+const assocPaths = compose(converge(unapply(mergeAll)), zipWith(assocPath))
+
+const out = assocPaths([[ 'prop1', 'prop11' ], [ 'prop2', 'prop21', 'prop211' ], ['prop3', 'prop31']], [ 5, 6, 7 ])({ base: 42 }) 
+console.log(out)
+// returns => { base: 42,​​​​​​​​​ prop1: { prop11: 5 },​​​​​​​​​​ prop2: { prop21: { prop211: 6 } },​​​​​​​​​​ prop3: { prop31: 7 } }​​​​​
 ```
