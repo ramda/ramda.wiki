@@ -1214,3 +1214,36 @@ const out = helper({ prop1: { prop11: 20 }, shouldChange: 42, shouldNotChange: 2
 console.log(out) 
 // returns => { prop1: { prop11: 5 },​​​ shouldChange: 7,​​​​ shouldNotChange: 24,​​​​​ prop2: { prop21: { prop211: 6 } },​​​​​ prop3: { prop31: 9 } }​​​​​
 ```
+
+### `evolveSpec`
+Extract only the fields specified in a model, applying functions therein, from a larger data structure.
+
+```JavaScript
+// evolveSpec :: Object -> Object -> Object 
+const evolveSpec = R.curry((spec, source) => R.mapObjIndexed( (value, key) =>
+  R.ifElse(isFunction,
+    R.applyTo(R.prop(key, source)),
+    R.flip(evolveSpec)(R.prop(key, source))
+  )(value)
+)(spec));
+
+// usage:
+
+const extract = evolveSpec({
+  sumThese: R.sum,
+  doubleThis: R.multiply(2),
+  propThis: R.prop('key'),
+  subItem: {
+    halveThis: R.divide(R.__, 2),
+  }
+});
+
+const input = {
+  sumThese: [1, 2, 3],
+  doubleThis: 21,
+  propThis: { key: 'value' },
+  subItem: { halveThis: 4, unwanted: 'omit this' },
+  unwanted: 'omit this'
+};
+
+extract(input); // { sumThese: 6, doubleThis: 42, propThis: 'value', subItem: { halveThis: 2 } }
