@@ -1219,6 +1219,8 @@ console.log(out)
 Extract only the fields specified in a model, applying functions therein, from a larger data structure.
 
 ```JavaScript
+const isFunction = val => Object.prototype.toString.call(val) === '[object Function]'; 
+
 // evolveSpec :: Object -> Object -> Object 
 const evolveSpec = R.curry((spec, source) => R.mapObjIndexed( (value, key) =>
   R.ifElse(isFunction,
@@ -1247,3 +1249,4 @@ const input = {
 };
 
 extract(input); // { sumThese: 6, doubleThis: 42, propThis: 'value', subItem: { halveThis: 2 } }
+```
