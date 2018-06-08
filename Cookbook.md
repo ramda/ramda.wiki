@@ -60,6 +60,7 @@
 - [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
 - [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocpaths)
 - [`xPairs`: Create pairs from value and list of values.](#xpairs)
+- [`toggle`: Get the opposite value comparing against a given set of two values.](#toggle)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1266,4 +1267,27 @@ xPairs(1, [2, 3]) // [[1, 2], [1, 3]]
 ```
 
 Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
+
+### `toggle`
+Get the opposite value comparing against a given set of two values.
+
+```js
+const equalsAndAlways = useWith(unnaply(identity), [equals, always]);
+
+// toggle :: a -> b -> (* -> *)
+const toggle = compose(
+  cond,
+  juxt([equalsAndAlways, flip(equalsAndAlways), always([T, identity])])
+);
+```
+Example:
+
+```js
+toggle('on', 'off')('on'); //  'off'
+toggle('active', 'inactive')('inactive'); // 'active'
+toggle(10, 100)(10); // 100
+toggle('on', 'off')('other'); // 'other'
+```
+- [Idea](https://github.com/ramda/ramda/pull/2554)
+- Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
 
