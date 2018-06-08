@@ -1250,3 +1250,18 @@ const input = {
 
 extract(input); // { sumThese: 6, doubleThis: 42, propThis: 'value', subItem: { halveThis: 2 } }
 ```
+
+### Create pairs from value and list of values.
+
+```js
+// xPairs :: a -> [b] -> [[a, b]]
+const xPairs = useWith(xprod, [of, identity]);
+```
+Example:
+
+```js
+xPairs(1, [2, 3]) // [[1, 2], [1, 3]]
+```
+
+Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
+
