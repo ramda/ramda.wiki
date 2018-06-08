@@ -59,6 +59,7 @@
 - [`overIf`: Applies `over` to lens only if lens value is not `null` or `undefined`](#overif)
 - [`omitIndexes`: Returns a partial copy of an array omitting the indexes specified.](#omitindexes)
 - [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocpaths)
+- [`xPairs`: Create pairs from value and list of values.](#xpairs)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1251,7 +1252,8 @@ const input = {
 extract(input); // { sumThese: 6, doubleThis: 42, propThis: 'value', subItem: { halveThis: 2 } }
 ```
 
-### Create pairs from value and list of values.
+### `xPairs`
+Create pairs from value and list of values.
 
 ```js
 // xPairs :: a -> [b] -> [[a, b]]
