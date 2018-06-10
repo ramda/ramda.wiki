@@ -440,8 +440,9 @@ const maximum = vals => reduce(
 )
 maximum([3, 1, 4, 1]); //=> 4
 maximum(['foo', 'bar', 'baz', 'qux', 'quux']); //=> 'qux'
-maximum([new Date('1867-07-01'), new Date('1810-09-16'),
-new Date('1776-07-04')]); //=> new Date("1867-07-01")
+maximum(
+ [new Date('1867-07-01'),  new Date('1810-09-16'), new Date('1776-07-04')]
+); //=> new Date("1867-07-01")
 ```
 
 This description [^maximum-note] adds a _constraint section_ at the
