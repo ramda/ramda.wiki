@@ -434,8 +434,10 @@ some ordering operation that works with `<`.
 
 ```js
 // maximum :: Ord a => [a] -> a
-const maximum = vals => reduce((curr, next) => next > curr ? next : curr,
-head(vals), tail(vals))
+const maximum = vals => reduce(
+  (curr, next) => next > curr ? next : curr, head(vals), 
+  tail(vals)
+)
 maximum([3, 1, 4, 1]); //=> 4
 maximum(['foo', 'bar', 'baz', 'qux', 'quux']); //=> 'qux'
 maximum([new Date('1867-07-01'), new Date('1810-09-16'),
