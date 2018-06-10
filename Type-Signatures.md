@@ -634,8 +634,8 @@ Although this is probably not all that relevant to Ramda itself, it's
 sometimes useful to be able to distinguish Javascript objects used as 
 records, as opposed to those used as dictionaries. Dictionaries are 
 simpler, and the `{k: v}` description above can be made more specific as 
-needed, with `{k: Number}` or `{k: Rectangle}`, or even if we need it, 
-with `{String: Number}` and so forth. Records we can handle similarly if 
+needed, with `{k: Number}` or `{k: Rectangle}`, or even with 
+`{String: Number}` and so forth. Records we can handle similarly if 
 we choose: 
 
 
