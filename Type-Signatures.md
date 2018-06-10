@@ -60,7 +60,8 @@ Number.
 
 ```js
 // charAt :: (Number, String) -> String
-const charAt = (pos, word) => word.charAt(pos); charAt(9, 'mississippi'); //=> 'p'
+const charAt = (pos, word) => word.charAt(pos);
+charAt(9, 'mississippi'); //=> 'p'
 ```
 
 In this one, the function accepts two parameters, a position -- which is
