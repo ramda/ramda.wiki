@@ -487,7 +487,7 @@ sortByBoolProp(data)
 ```javascript
 const flattenObj = obj => {
   const go = obj_ => chain(([k, v]) => {
-    if (Object.prototype.toString.call(v) === '[object Object]') {
+    if (type(v) === 'Object') {
       return map(([k_, v_]) => [`${k}.${k_}`, v_], go(v))
     } else {
       return [[k, v]]
