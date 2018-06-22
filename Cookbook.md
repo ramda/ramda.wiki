@@ -61,6 +61,7 @@
 - [`assocPaths`: Set or override values at specific paths using `assocPath` (ceteris paribus).](#assocpaths)
 - [`xPairs`: Create pairs from value and list of values.](#xpairs)
 - [`toggle`: Get the opposite value comparing against a given set of two values.](#toggle)
+- [`camelizeKeys`: Transform recursively all keys within object.](#camelizekeys)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1291,3 +1292,58 @@ toggle('on', 'off')('other'); // 'other'
 - [Idea](https://github.com/ramda/ramda/pull/2554)
 - Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
 
+### `camelizeKeys`
+Transform recursively all keys within object.
+
+```js
+// Must be written as arrow `x => camelizeKeys(x)` due to recursion
+// for `toCamelCase` use your favourite implementation. One is included in ramda-extension 
+const camelizeObj = compose(
+	fromPairs,
+	map(juxt([
+		o(toCamelCase, head),
+		o((x) => camelizeKeys(x), last),
+	])),
+	toPairs
+);
+const camelizeArray = map((x) => camelizeKeys(x));
+
+// camelizeKeys :: a -> a
+const camelizeKeys = cond([
+	[isArray, camelizeArray],
+	[isFunction, identity],
+	[isNotNilObject, camelizeObj],
+	[T, identity],
+]);
+```
+
+Example:
+
+```js
+ camelizeKeys({
+     'co-obj': { co_string: 'foo' },
+     'co-array': [0, null, { 'f-f': 'ff' }],
+     'co-number': 1,
+     'co-string': '1',
+     'co-fn': head,
+ });
+
+ // {
+ //     coArray: [
+ //         0,
+ //         null,
+ //         {
+ //             fF: 'ff'
+ //         }
+ //     ],
+ //     coFn: {},
+ //     coNumber: 1,
+ //     coObj: {
+ //         coString: 'foo'
+ //     },
+ //     coString: '1'
+ // }
+```
+
+- [Idea](https://www.npmjs.com/package/humps)
+- Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
