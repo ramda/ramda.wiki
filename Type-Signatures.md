@@ -298,7 +298,7 @@ representations of generic classes.
 
 How would we describe `map`? It's fairly simple. The first parameter is
 a function that takes an element of one type, and returns an element of
-a second type. (The two type don't have to have to be different.) The
+a second type. (The two type don't have to be different.) The
 second parameter is a list of elements of the input type of that
 function. It returns a list of elements of the output type of that
 function.
