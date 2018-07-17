@@ -1344,6 +1344,9 @@ Example:
  //     coString: '1'
  // }
 ```
+- [Idea](https://www.npmjs.com/package/humps)
+- Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
+
 ### `mergeTo`
 #### Merge lists into one list based on the result of calling a String/Number/Boolean-returning function
 
@@ -1372,6 +1375,3 @@ const mergeTo = R.curry((fn, l, r) =>R.pipe(
      R.flatten
 )(r));     
 ```
-
-- [Idea](https://www.npmjs.com/package/humps)
-- Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
