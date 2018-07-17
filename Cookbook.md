@@ -1357,7 +1357,7 @@ Example:
  * @example 
  * const mergeListById = mergeTo(R.prop('id'));
  * const mergedList = mergeListById([{id:0, count: 99},{id:3, count: 103}], 
- *    [{id:0, count: 100},{id:1, count: 101},{id:2, count: 102}]); =>[{id:0, count: 99},{id:1, count: 101},{id:2, count: 102}, {id:3, count: 101}] 
+ *    [{id:0, count: 100},{id:1, count: 101},{id:2, count: 102}]); =>[{id:0, count: 100},{id:1, count: 101},{id:2, count: 102}, {id:3, count: 101}] 
  * 
  *  mergeTo(R.identity,[1,2,3], [1,5]); => [1, 2, 3, 5]
  * 
