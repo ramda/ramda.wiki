@@ -62,6 +62,7 @@
 - [`xPairs`: Create pairs from value and list of values.](#xpairs)
 - [`toggle`: Get the opposite value comparing against a given set of two values.](#toggle)
 - [`camelizeKeys`: Transform recursively all keys within object.](#camelizekeys)
+(#mergeTo)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1343,6 +1344,34 @@ Example:
  //     },
  //     coString: '1'
  // }
+```
+### `mergeTo`
+#### Merge lists into one list based on the result of calling a String/Number/Boolean-returning function
+
+```js
+/**
+ * (a → String/Number/Boolean) -> [a] -> [a] -> [a]
+ * Returns the result of merging the given lists based on the result of calling a String/Number/Boolean-returning function( @see R.groupBy) on each element
+ * 
+ * If a a String-returning exists in both list, the object from the right list will be used.
+ * 
+ * @example 
+ * const mergeListById = mergeTo(R.prop('id'));
+ * const mergedList = mergeListById([{id:0, count: 99},{id:3, count: 103}], 
+ *    [{id:0, count: 100},{id:1, count: 101},{id:2, count: 102}]); =>[{id:0, count: 99},{id:1, count: 101},{id:2, count: 102}, {id:3, count: 101}] 
+ * 
+ *  mergeTo(R.identity,[1,2,3], [1,5]); => [1, 2, 3, 5]
+ * 
+ * @param {*} fn Function :: a -> String/Number/Boolean
+ * @param {*} l  An Array
+ * @param {*} r  An Array
+ * @returns {[]} An Array
+ */
+const mergeTo = R.curry((fn, l, r) =>R.pipe(
+     R.useWith(R.merge,  [R.groupBy(fn), R.groupBy(fn)])(l),
+     R.values,
+     R.flatten
+)(r));     
 ```
 
 - [Idea](https://www.npmjs.com/package/humps)
