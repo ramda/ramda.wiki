@@ -1,21 +1,5 @@
 ### Articles
 
-* [Introducing Ramda](http://buzzdecafe.github.io/code/2014/05/16/introducing-ramda)
-* [Why Ramda?](http://fr.umio.us/why-ramda/)
-* [Ramda wants to put the function in functional JavaScript](http://www.infoworld.com/t/javascript/ramda-wants-put-the-function-in-functional-javascript-243417)
-* [Functional JavaScript With Ramda](http://www.i-programmer.info/news/167-javascript/7375-functional-javascript-with-ramda.html)
-* [Favoring Curry](http://fr.umio.us/favoring-curry/#header)
-* [Functors and Applicatives](http://buzzdecafe.github.io/code/2014/10/26/functors-and-applicatives)
-* [Chain, chain, chain](http://buzzdecafe.github.io/2016/12/29/chain-chain-chain)
-* [Constraint notation in Javascript](http://buzzdecafe.github.io/code/2014/02/14/constraint-notation)
-* [Constraint notation revisited](http://buzzdecafe.github.io/code/2014/07/18/constraint-notation-revisited)
-* [The Philosophy of Ramda](http://fr.umio.us/the-philosophy-of-ramda/)
-* [Streaming Logs with Transducers and Ramda](http://simplectic.com/blog/2015/ramda-transducers-logs/)
-* [Refactoring Towards Functional Programming in JavaScript](http://rebootjeff.github.io/blog/2015/06/14/refactoring-towards-functional-programming-in-javascript/)
-* [Hands-on Functional Programming with Ramda.js](https://www.sitepoint.com/functional-programming-with-ramda/)
-* [Thinking in Ramda](http://randycoulman.com/blog/categories/thinking-in-ramda/)
-* [Composing lenses in Ramda](https://www.linkedin.com/pulse/composing-lenses-ramda-vladim%C3%ADr-gorej)
-* [Functional Lenses in JavaScript](https://www.linkedin.com/pulse/functional-lenses-javascript-vladim%C3%ADr-gorej/)
 
 ### Practice
 
