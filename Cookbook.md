@@ -98,12 +98,15 @@ var cssQuery = R.invoker(1, 'querySelectorAll');
 
 // Mutate style properties on an element
 //  setStyle :: String -> String -> Element -> Element
-var setStyle = R.assoc('style');
+//  var setStyle = R.assoc('style');
+var setStyle = R.curry(
+  (style, tag) => R.forEachObjIndexed((value, key) => tag.style[key] = value, style)
+);
 
 // Make all paragraphs and anchors red
 R.pipe(
   cssQuery('a, p'),
-  R.map(setStyle({ color: 'red' }))
+  R.forEach(setStyle({ color: 'red' })),
 )(document)
 ```
 
