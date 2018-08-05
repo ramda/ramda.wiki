@@ -132,62 +132,6 @@ propsDotPath(['a.b.c', 'x'], obj);
 // => [ 1, 2 ]
 ```
 
-#### Use ramda-fantasy Future to wrap AJAX
-
-```js
-var Future = require('ramda-fantasy').Future;
-// Wrap ajax in a future
-//  fetch :: String -> Future String
-var fetch = function(url) {
-  return new Future(function(rej, res) {
-    var oReq = new XMLHttpRequest();
-    oReq.addEventListener('load', res, false);
-    oReq.addEventListener('error', rej, false);
-    oReq.addEventListener('abort', rej, false);
-    oReq.open('get', url, true);
-    oReq.send();
-  });
-};
-
-// Could use Either instead of Future but they work about the same.
-//  parseJSON :: String -> Future Object
-var parseJSON = function(str) {
-  return new Future(function(rej, res) {
-    try {
-      res(JSON.parse(str));
-    } catch (err) {
-      rej({ error: 'json parse error' });
-    }
-  });
-};
-
-// We have
-// String -> Future String
-// And
-// String -> Future Object
-// So we can .chain() them together
-var getNewTitles = R.compose(
-  R.map(R.pluck('title')), // Just get the titles of the items :: Future [Object] -> Future [String]
-  R.map(R.filter(R.prop('new'))), // Filter the response?  :: Future [Object] -> Future [Object]
-  R.pluck('items'), // Get the items out of it? :: Future Object -> Future []
-  R.chain(parseJSON),
-  fetch
-);
-
-// Finally do something
-getNewTitles('/products.json').fork(console.error, console.log);
-// Now the AJAX req is sent and will log success or failure to console.
-
-// Bonus: Make one ajax request dependent on another
-var fetchDependent = R.compose(
-  R.chain(fetch),
-  R.pluck('url'),
-  R.chain(parseJSON),
-  fetch
-);
-
-fetchDependent('urls.json').fork(console.error, console.log);
-```
 
 #### Get n function calls as a list
 
@@ -252,7 +196,9 @@ objFromListWith(
 // => { foo: { id: 'foo', name: 'John' }, bar: { id: 'bar', name: 'Jane' } }
 ```
 
-#### Map keys of an object
+#### Map keys of an object (rename keys by a function)
+
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as [`renameKeysWith`](https://char0n.github.io/ramda-adjunct/2.9.0/RA.html#.renameKeysWith)
 
 ```js
 //    mapKeys :: (String -> String) -> Object -> Object
@@ -289,13 +235,6 @@ renameKeys({ firstName: 'name', type: 'kind', foo: 'bar' })(input)
 //=> { name: 'Elisia', age: 22, kind: 'human' }
 ```
 
-#### Rename keys of an object by a function
-part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as `renameKeysWith`
-```js
-const renameBy = R.curry((fn, obj) => R.pipe(R.toPairs, R.map(R.adjust(fn, 0)), R.fromPairs)(obj));
-// usage: renameBy(R.concat('a'), { A: 1, B: 2, C: 3 })
-// -> { aA: 1, aB: 2, aC: 3 }
-```
 
 #### Problem: Do any of these strings appear in another list?
 
@@ -307,18 +246,6 @@ const overlaps = R.pipe(R.intersection, R.complement(R.isEmpty));
 ```js
 process.argv // ['node', 'script.js', '-v']
 overlaps(['-v', '--verbose'], process.argv) // true
-```
-
-#### Get object size
-
-```js
-//    objSize :: Object -> Number
-const objSize = R.nAry(1, R.pipe(
-  R.when(R.is(Object), R.keys),
-  R.when(R.is(Boolean), R.cond([[R.equals(false), R.always(null)], [R.T, R.always(1)]])),
-  R.when(R.is(Number), R.toString),
-  R.ifElse(R.isNil, R.always(0), R.length)
-));
 ```
 
 ```js
