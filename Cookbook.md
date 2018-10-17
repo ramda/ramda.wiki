@@ -13,7 +13,7 @@
 - [`methodNames`: Get an object's method names](#get-an-objects-method-names)
 - [`objFromKeys`: Make an object out of keys, with values derived from them](#make-an-object-out-of-keys-with-values-derived-from-them)
 - [`objFromListWith`: Returns an object from a given list where the key name for each value is the result of calling the specified function with the value](#make-an-object-out-of-a-list-with-keys-derived-form-each-element)
-- [`mapKeys`: Map keys of an object](#map-keys-of-an-object)
+- [`mapKeys`: Map keys of an object](#map-keys-of-an-object-rename-keys-by-a-function)
 - [`renameKeys`: Rename keys of an object](#rename-keys-of-an-object)
 - [`renameBy`: Rename keys of an object by a function](#rename-keys-of-an-object-by-a-function)
 - [`overlaps`: Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
