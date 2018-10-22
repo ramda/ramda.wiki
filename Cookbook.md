@@ -1203,7 +1203,7 @@ Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
 Get the opposite value comparing against a given set of two values.
 
 ```js
-const equalsAndAlways = useWith(unnaply(identity), [equals, always]);
+const equalsAndAlways = useWith(unapply(identity), [equals, always]);
 
 // toggle :: a -> b -> (* -> *)
 const toggle = compose(
