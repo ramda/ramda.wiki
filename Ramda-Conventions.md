@@ -1,5 +1,9 @@
 This page gathers rules followed by Ramda developers that have sublimed over the years of creating the library. 
 
+## Contents
+- [Naming convetions](https://github.com/ramda/ramda/wiki/Ramda-Conventions#naming-conventions)
+- [Designing a function](https://github.com/ramda/ramda/wiki/Ramda-Conventions#designing-a-function)
+
 # Naming Conventions
 
 ## Determine between suffixes `With` and `By` for a name of a function properly
@@ -32,7 +36,7 @@ Notes:
 * [#65](https://github.com/ramda/ramda/issues/65)
 * [#2706](https://github.com/ramda/ramda/issues/2706#issuecomment-440520479)
 
-# Designing the function
+# Designing a function
 ## Always write pure functions
 
 ```js
