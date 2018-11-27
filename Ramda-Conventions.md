@@ -91,6 +91,8 @@ const incAll = (xs) => {
 ```
 
 ### Reference
+- [jsperf](https://jsperf.com)
+- [jsbench.me](https://jsbench.me)
 - [JavaScript performance test](https://hackernoon.com/javascript-performance-test-for-vs-for-each-vs-map-reduce-filter-find-32c1113f19d7)
 
 ## Determine if your function should support transducers
