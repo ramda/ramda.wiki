@@ -99,5 +99,6 @@ Ramda's often overlooked feature is support for transducers. Take in considerati
 ### Reference
 - [all](https://ramdajs.com/docs/#all), [any](https://ramdajs.com/docs/#any), [aperture](https://ramdajs.com/docs/#all), [chain](https://ramdajs.com/docs/#all), [countBy](https://ramdajs.com/docs/#all), ...
 - [Transducers are coming](http://blog.cognitect.com/blog/2014/8/6/transducers-are-coming)
+- [The Transducer Protocol](https://github.com/cognitect-labs/transducers-js#the-transducer-protocol)
 
 
