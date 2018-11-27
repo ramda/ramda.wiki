@@ -78,15 +78,15 @@ sum([1, 2, 3]) // 6
 
 ```js
 // bad
-const incAll = (list) => list.map(x => x + 1) 
+const incAll = (xs) => xs.map(x => x + 1) 
 
 // good
-const incAll = (list) => {
-  let output = [];
-  for (let i = 0; i<list.length; i++) {
-    output.push(list[i] + 1);
+const incAll = (xs) => {
+  let ys = [];
+  for (let i = 0; i<xs.length; i++) {
+    ys.push(xs[i] + 1);
   }
-  return output;
+  return ys;
 }
 ```
 
