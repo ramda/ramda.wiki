@@ -1,7 +1,7 @@
 This page gathers rules followed by Ramda developers that have sublimed over the years of creating the library. 
 
 ## Contents
-- [Naming convetions](https://github.com/ramda/ramda/wiki/Ramda-Conventions#naming-conventions)
+- [Naming conventions](https://github.com/ramda/ramda/wiki/Ramda-Conventions#naming-conventions)
 - [Designing a function](https://github.com/ramda/ramda/wiki/Ramda-Conventions#designing-a-function)
 
 # Naming Conventions
