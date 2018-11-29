@@ -16,7 +16,7 @@
 * [Thinking in Ramda](http://randycoulman.com/blog/categories/thinking-in-ramda/)
 * [Composing lenses in Ramda](https://www.linkedin.com/pulse/composing-lenses-ramda-vladim%C3%ADr-gorej)
 * [Functional Lenses in JavaScript](https://www.linkedin.com/pulse/functional-lenses-javascript-vladim%C3%ADr-gorej/)
-
+* [Why are we not afraid to think functionally with Ramda?](https://medium.com/@tyna.kamenicka/why-are-we-not-afraid-to-think-functionally-with-ramda-fb17f733fde8)
 ### Practice
 
 * [FP series on Paqmind](http://paqmind.com/courses/fp-beginner/)
