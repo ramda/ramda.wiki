@@ -203,7 +203,7 @@ part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as [`renameKeys
 ```js
 //    mapKeys :: (String -> String) -> Object -> Object
 const mapKeys = R.curry((fn, obj) =>
-  R.fromPairs(R.map(R.adjust(fn, 0), R.toPairs(obj))));
+  R.fromPairs(R.map(R.adjust(0, fn), R.toPairs(obj))));
 ```
 
 ```js
