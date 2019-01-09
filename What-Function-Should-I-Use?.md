@@ -65,6 +65,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | combine two lists into a list of pairs | [zip]
 | | combine two lists into a list of pairs based on custom logic | [zipWith]
 | | convert list of objects into one object | [indexBy]
+| | split a list into two sub lists based on a single predicate function | [partition]
 |Object| change every value | [map] / [mapObjIndexed]
 | | select a specific key's value | [prop] / [path]
 | | select a specific key's value or return a default if it is not found | [propOr] / [pathOr]
@@ -246,6 +247,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [once]: http://ramdajs.com/docs/#once
 [or]: http://ramdajs.com/docs/#or
 [partialRight]: http://ramdajs.com/docs/#partialRight
+[partition]: https://ramdajs.com/docs/#partition
 [partial]: http://ramdajs.com/docs/#partial
 [pathEq]: http://ramdajs.com/docs/#pathEq
 [pathOr]: http://ramdajs.com/docs/#pathOr
