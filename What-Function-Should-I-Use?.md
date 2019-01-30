@@ -1,1 +1,1 @@
-Why is it empty?
+https://github.com/ramda/ramda/wiki/What-Function-Should-I-Use
