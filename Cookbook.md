@@ -62,6 +62,7 @@
 - [`xPairs`: Create pairs from value and list of values.](#xpairs)
 - [`toggle`: Get the opposite value comparing against a given set of two values.](#toggle)
 - [`camelizeKeys`: Transform recursively all keys within object.](#camelizekeys)
+- [`mergeTo`: Merge lists into one list based on the result of calling a String/Number/Boolean-returning function.](#mergeTo)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
