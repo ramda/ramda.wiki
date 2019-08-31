@@ -1233,11 +1233,11 @@ const camelizeObj = compose(
 	fromPairs,
 	map(juxt([
 		o(toCamelCase, head),
-		o((x) => camelizeKeys(x), last),
+		o(camelizeKeys, last),
 	])),
 	toPairs
 );
-const camelizeArray = map((x) => camelizeKeys(x));
+const camelizeArray = map(camelizeKeys);
 
 // camelizeKeys :: a -> a
 const camelizeKeys = cond([
