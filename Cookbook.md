@@ -789,12 +789,14 @@ const quantile = R.curry(function/*<T>*/(comparator /*: (v: T) => Ordinal*/, n /
 
 #### Make an object from an array using a mapper function
 ```js
+// NB: this is functionally equivalent to objFromKeys
 const arr2obj = R.curry((fn, arr) =>
   R.pipe(
     (list) => list.map(k => [k.toString(), fn(k)]),
     R.fromPairs
   )(arr)
 );
+
 // usage: arr2obj(R.reverse, ['abc', 'def'])
 // -> { abc: 'cba', def: 'fed' }
 ```
