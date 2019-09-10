@@ -138,6 +138,9 @@ propsDotPath(['a.b.c', 'x'], obj);
 
 ```js
 R.map(R.call, R.repeat(Math.random, 5));
+
+// Note that as of Ramda v0.2.3, you can just do this:
+R.times(() => Math.random(), 5);
 ```
 
 #### Set properties only if they don't exist
