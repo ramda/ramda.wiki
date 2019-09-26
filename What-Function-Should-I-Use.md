@@ -90,6 +90,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | create an object with a single key and value | [objOf]
 | | create an object with multiple keys and values | [zipObj]
 | | clone an object | [clone]
+| | transform an object | [applySpec]
 | | merge two objects into one object | [merge]
 | | merge two objects into one object based on custom duplicate key logic | [mergeWith]
 | | merge more than two objects into one object | [mergeAll]
