@@ -155,6 +155,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [anyPass]: http://ramdajs.com/docs/#anyPass
 [append]: http://ramdajs.com/docs/#append
 [apply]: http://ramdajs.com/docs/#apply
+[applySpec]: http://ramdajs.com/docs/#applySpec
 [assocPath]: http://ramdajs.com/docs/#assocPath
 [assoc]: http://ramdajs.com/docs/#assoc
 [binary]: http://ramdajs.com/docs/#binary
