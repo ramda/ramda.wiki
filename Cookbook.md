@@ -278,6 +278,11 @@ const findById = R.converge(
   R.find,
   [R.pipe(R.nthArg(0), R.propEq("id")), R.nthArg(1)]
 );
+// Or you can use `useWith`
+const findById = useWith(
+  find,
+  [prop('id'), identity],
+);
 ```
 
 #### Convert object to array
