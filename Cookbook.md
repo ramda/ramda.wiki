@@ -15,7 +15,7 @@
 - [`objFromListWith`: Returns an object from a given list where the key name for each value is the result of calling the specified function with the value](#make-an-object-out-of-a-list-with-keys-derived-form-each-element)
 - [`mapKeys`: Map keys of an object](#map-keys-of-an-object-rename-keys-by-a-function)
 - [`renameKeys`: Rename keys of an object](#rename-keys-of-an-object)
-- [`renameBy`: Rename keys of an object by a function](#rename-keys-of-an-object-by-a-function)
+- [`renamekey`: Rename key of an object](#rename-keys-of-an-object)
 - [`overlaps`: Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [`objSize`: Get object size](#get-object-size)
 - [`findById`: Get object by id](#get-object-by-id)
@@ -239,6 +239,25 @@ renameKeys({ firstName: 'name', type: 'kind', foo: 'bar' })(input)
 //=> { name: 'Elisia', age: 22, kind: 'human' }
 ```
 
+#### Rename key of an object
+
+```js
+const renameKey = curry((oldKey, newKey, obj) =>
+  pipe(
+    over(lens(prop(oldKey), assoc(newKey)), identity),
+    dissoc(oldKey),
+  )(obj));
+// OR
+const renameKey = curry((oldKey, newKey, obj) =>
+  assoc(newKey, prop(oldKey, obj), dissoc(oldKey, obj)));
+
+const obj = {
+  name: 'Julia',
+  age: 30,
+}
+
+renameKey('age', 'yearsOld', obj) // { "name": "Julia", "yearsOld": 30 }
+```
 
 #### Problem: Do any of these strings appear in another list?
 
