@@ -140,7 +140,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | decrement a number by one | [dec]
 | | add two numbers | [add]
 | | subtract one number from another | [subtract]
-| | multiple two numbers | [multiply]
+| | multiply two numbers | [multiply]
 | | divide one number by another | [divide]
 | | negate a number | [negate]
 | | divide one number by another and get the remainder | [modulo] / [mathMod]
