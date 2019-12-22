@@ -85,6 +85,7 @@ https://clojuredocs.org/clojure.core/list
 
 ```js
 //  list :: a... -> [a...]
+var list = Array.of;
 var list = R.unapply(R.identity);
 list(1, 2, 3); // => [1, 2, 3]
 ```
@@ -269,24 +270,6 @@ const overlaps = R.pipe(R.intersection, R.complement(R.isEmpty));
 ```js
 process.argv // ['node', 'script.js', '-v']
 overlaps(['-v', '--verbose'], process.argv) // true
-```
-
-```js
-objSize(); // 0
-objSize(undefined); // 0
-objSize(null); // 0
-objSize(false); // 0
-objSize(true); // 1
-objSize(''); // 0
-objSize('foo'); // 3
-objSize(0); // 1
-objSize(13); // 2
-objSize(101); // 3
-objSize(0.01); // 4
-objSize({}); // 0
-objSize({foo:undefined, bar:undefined}); // 2
-objSize([]); // 0
-objSize([undefined, undefined]); // 2
 ```
 
 #### Get object by id
@@ -1308,7 +1291,7 @@ Example:
 - Included in [ramda-extension](https://github.com/tommmyy/ramda-extension)
 
 ### `mergeTo`
-#### Merge lists into one list based on the result of calling a String/Number/Boolean-returning function
+Merge lists into one list based on the result of calling a String/Number/Boolean-returning function
 
 ```js
 /**
@@ -1334,4 +1317,14 @@ const mergeTo = R.curry((fn, l, r) =>R.pipe(
      R.values,
      R.flatten
 )(r));     
+```
+
+### `drive`
+Poor man's pipeline operator.
+
+```js
+const drive = R.reduce(R.applyTo);
+
+> drive(2, [ R.multiply(2), R.add(2) ]);
+6
 ```
