@@ -468,6 +468,7 @@ omitWhen(equals(2), ['a', 'c'], { a: 1, b: 1, c: 2, d: 2 });
 
 //=> { a: 1, b: 1, d: 2 }
 ```
+specialized version of this function part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as [RA.omitBy](https://char0n.github.io/ramda-adjunct/2.23.0/RA.html#.omitBy)
 
 #### Group by multiple
 ```javascript
