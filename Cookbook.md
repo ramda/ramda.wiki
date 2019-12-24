@@ -189,6 +189,8 @@ objFromKeys(fs.readFileSync, files);
 // => { 'diary.txt': 'Dear diary...', ... }
 ```
 
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as [`zipObjWith`](https://char0n.github.io/ramda-adjunct/2.23.0/RA.html#.zipObjWith)
+
 #### Make an object out of a list, with keys derived form each element
 
 ```js
