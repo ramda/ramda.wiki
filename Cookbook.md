@@ -158,6 +158,8 @@ defaults(process.env, {
 });
 ```
 
+Available as [R.mergeLeft](https://ramdajs.com/docs/#mergeLeft)
+
 #### Get an object's method names
 
 ```js
