@@ -32,7 +32,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 | | take a value from a specific index | [nth]
 | | take the first occurrence of a value based on custom logic | [find]
 | | take the last occurrence of a value based on custom logic | [findLast]
-| | know if a specific value is present | [contains]
+| | know if a specific value is present | [includes]
 | | know where the first occurrence of a value is | [indexOf]
 | | know where the first occurrence of a value is based on custom logic | [findIndex]
 | | know where the last occurrence of a value is | [lastIndexOf]
@@ -201,6 +201,7 @@ Ramda has nearly 200 functions so it can sometimes be difficult to know what to 
 [identity]: http://ramdajs.com/docs/#identity
 [ifElse]: http://ramdajs.com/docs/#ifElse
 [inc]: http://ramdajs.com/docs/#inc
+[includes]: http://ramdajs.com/docs/#includes
 [indexOf]: http://ramdajs.com/docs/#indexOf
 [indexBy]: http://ramdajs.com/docs/#indexBy
 [init]: http://ramdajs.com/docs/#init
