@@ -19,7 +19,7 @@
 * [Why are we not afraid to think functionally with Ramda?](https://medium.com/@tyna.kamenicka/why-are-we-not-afraid-to-think-functionally-with-ramda-fb17f733fde8)
 ### Practice
 
-* [FP series on Paqmind](http://paqmind.com/tutorials/functional-programming/)
+* [FP with Ramda tutorial at Paqmind](https://tutorials.paqmind.com/ramda-I)
 
 ### Video Tutorials
 * [How Ramda Works](https://scrimba.com/casts/cnb2fJ)
