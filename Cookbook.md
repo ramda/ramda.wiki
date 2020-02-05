@@ -191,7 +191,7 @@ objFromKeys(fs.readFileSync, files);
 
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct) as [`zipObjWith`](https://char0n.github.io/ramda-adjunct/2.23.0/RA.html#.zipObjWith)
 
-#### Make an object out of a list, with keys derived form each element
+#### Make an object out of a list, with keys derived from each element
 
 ```js
 const objFromListWith = R.curry((fn, list) => R.chain(R.zipObj, R.map(fn))(list))
