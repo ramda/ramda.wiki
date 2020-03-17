@@ -1355,6 +1355,11 @@ Apply a list of functions in sequence.
 const steps = curry((fns, x) => scan(applyTo, x, fns))
 
 > steps([update(0, 1), update(1, 1), update(2, 1)], [0, 0, 0])
-[[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]
+[
+ [0, 0, 0], 
+ [1, 0, 0], 
+ [1, 1, 0], 
+ [1, 1, 1]
+]
 ```
 
