@@ -63,7 +63,8 @@
 - [`toggle`: Get the opposite value comparing against a given set of two values.](#toggle)
 - [`camelizeKeys`: Transform recursively all keys within object.](#camelizekeys)
 - [`mergeTo`: Merge lists into one list based on the result of calling a String/Number/Boolean-returning function.](#mergeTo)
-- [`applyEach`: Simultaneously apply list of functions](#applyEach)
+- [`applyEach`: Simultaneously apply a list of functions](#applyEach)
+- [`steps`: Sequentially apply a list of functions](#steps)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1340,8 +1341,20 @@ const drive = R.reduce(R.applyTo);
 Simultaneously apply a list of functions.
 
 ```js
-const applyEach = curry((fns, x) => map(applyTo(x), fns));
+const applyEach = curry((fns, x) => map(applyTo(x), fns))
 
-> applyEach([inc, dec, identity, always('Go!')], 2);
+> applyEach([inc, identity, dec, always('Go!')], 2)
 [3, 2, 1, 'Go!']
 ```
+
+
+### `steps`
+Apply a list of functions in sequence.
+
+```js
+const steps = curry((fns, x) => scan(applyTo, x, fns))
+
+> steps([update(0, 1), update(1, 1), update(2, 1)], [0, 0, 0])
+[[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1]]
+```
+
