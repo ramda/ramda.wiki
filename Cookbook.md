@@ -74,11 +74,11 @@ Feel free to contribute to Ramda Cookbook by adding a snippet you've found usefu
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```js
 // :: [Number] -> [a] -> [a]
-var pickIndexes = R.compose(R.values, R.pickAll);
+var pickIndexes = R.useWith(R.ap, [R.map(R.nth), R.of]);
 pickIndexes([0, 2], ['a', 'b', 'c']); // => ['a', 'c']
 ```
 
-[Source](https://github.com/ramda/ramda/issues/1123#issuecomment-106272868)
+[Source](https://github.com/ramda/ramda/issues/1123#issuecomment-360900323)
 
 #### Create a `list` function
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
