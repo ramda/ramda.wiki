@@ -289,7 +289,7 @@ const findById = R.converge(
 // Or you can use `useWith`
 const findById = R.useWith(
   R.find,
-  [R.prop('id'), R.identity],
+  [R.propEq('id'), R.identity],
 );
 ```
 
