@@ -266,7 +266,8 @@ const obj = {
 renameKey('age', 'yearsOld', obj) // { "name": "Julia", "yearsOld": 30 }
 ```
 
-#### Problem: Do any of these strings appear in another list?
+#### Problem: Do any of these strings appear in another list? 
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 
 ```js
 //    overlaps :: [a] -> [a] -> Boolean
