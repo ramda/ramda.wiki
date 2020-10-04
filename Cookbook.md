@@ -266,6 +266,25 @@ const obj = {
 renameKey('age', 'yearsOld', obj) // { "name": "Julia", "yearsOld": 30 }
 ```
 
+#### Rename key of an object (rename key by a function)
+part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
+
+```js
+const renameKeyWith = curry((fn, key, obj) =>
+  pipe(
+    over(lens(prop(key), assoc(fn(key))), identity),
+    dissoc(key),
+  )(obj));
+
+const obj = {
+  name: 'Julia',
+  age: 30,
+}
+
+renameKeyWith(concat('full'), 'name', obj) // { "fullname": "Julia", "age": 30 }
+```
+
+
 #### Problem: Do any of these strings appear in another list? 
 part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 
