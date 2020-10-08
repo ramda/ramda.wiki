@@ -16,6 +16,7 @@
 - [`mapKeys`: Map keys of an object](#map-keys-of-an-object-rename-keys-by-a-function)
 - [`renameKeys`: Rename keys of an object](#rename-keys-of-an-object)
 - [`renamekey`: Rename key of an object](#rename-key-of-an-object)
+- [`renameKeyWith`: Rename key of an object (rename key by a function)](#rename-key-of-an-object-rename-key-by-a-function)
 - [`overlaps`: Problem: Do any of these strings appear in another list?](#problem-do-any-of-these-strings-appear-in-another-list)
 - [`objSize`: Get object size](#get-object-size)
 - [`findById`: Get object by id](#get-object-by-id)
