@@ -1165,7 +1165,7 @@ part of [ramda-adjunct](https://github.com/char0n/ramda-adjunct)
 ```javascript
 // helpers
 const rejectIndexed = R.addIndex(R.reject);
-const containsIndex = R.curry((indexes, val, index) => R.contains(index, indexes));
+const containsIndex = R.curry((indexes, val, index) => R.includes(index, indexes));
 
 const omitIndexes = R.curry((indexes, list) => rejectIndexed(containsIndex(indexes), list));
 // usage:
