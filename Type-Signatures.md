@@ -768,7 +768,7 @@ how we can learn a lot more than seems obvious about a function
 just from its type signature.
 
 
-[c7]: https://drboolean.gitbooks.io/mostly-adequate-guide/content/ch7.html
+[c7]: https://mostly-adequate.gitbook.io/mostly-adequate-guide/ch07
 [cs]: https://github.com/clojure/clojurescript
 [ct]: https://github.com/ramda/ramda/issues/1554
 [ds]: http://www.codecommit.com/blog/scala/what-is-hindley-milner-and-why-is-it-cool
@@ -779,7 +779,7 @@ just from its type signature.
 [fw]: http://flowtype.org/
 [ha]: https://www.haskell.org/
 [li]: ../Types/#List
-[ma]: https://drboolean.gitbooks.io/mostly-adequate-guide/content/
+[ma]: https://mostly-adequate.gitbook.io/mostly-adequate-guide/
 [ml]: https://en.wikipedia.org/wiki/ML_(programming_language)
 [mo]: https://github.com/fantasyland/fantasy-land/#monoid
 [or]: ../Types/#Ord
