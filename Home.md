@@ -29,6 +29,7 @@
 
 * [ramda-fantasy](https://github.com/ramda/ramda-fantasy) - Fantasy-Land compatible types for easy integration with Ramda.js
 * [ramda-adjunct](https://github.com/char0n/ramda-adjunct) - Community maintained extension of Ramda
+* [ramda-reactive](https://github.com/tikudev/ramda-reactive) - Reactified Ramda functions for Vue 
 * [@types/ramda](https://www.npmjs.com/package/@types/ramda) - Typescript types for Ramda
 * [Dash-User-Contributions](https://github.com/Kapeli/Dash-User-Contributions/tree/master/docsets/Ramda) - Ramda Dash Docset
 * [ramda-debug](https://github.com/sebinsua/ramda-debug) - :ram: Debugging for Ramda
