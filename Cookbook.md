@@ -66,6 +66,7 @@
 - [`mergeTo`: Merge lists into one list based on the result of calling a String/Number/Boolean-returning function.](#mergeTo)
 - [`applyEach`: Simultaneously apply a list of functions](#applyEach)
 - [`steps`: Sequentially apply a list of functions](#steps)
+- [`mapIndexed`: Map an array with index](#mapIndexed)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1382,5 +1383,16 @@ const steps = curry((fns, x) => scan(applyTo, x, fns))
  [1, 1, 0], 
  [1, 1, 1]
 ]
+```
+
+### `mapIndexed`
+Map an array with index.
+
+``` js
+const mapIndexed = addIndex(map);
+
+const arr = ['a', 'b', 'c'];
+> mapIndexed((x, i) => `${i}: ${x}`)(arr);
+["0: a", "1: b", "2: c"]
 ```
 
